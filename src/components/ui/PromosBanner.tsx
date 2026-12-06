@@ -52,9 +52,10 @@ export function PromosBanner() {
         left: 20,
         zIndex: 490,
         width: 320,
-        borderRadius: 16,
+        borderRadius: 10,
         overflow: 'hidden',
-        boxShadow: '0 8px 40px rgba(0,0,0,.35)',
+        boxShadow: '0 8px 24px rgba(0,0,0,.3)',
+        border: '1px solid rgba(255,255,255,.1)',
         animation: 'slideInLeft .5s cubic-bezier(0.22,1,0.36,1)',
       }}
     >
@@ -67,16 +68,18 @@ export function PromosBanner() {
 
       {/* Brand header bar */}
       <div style={{
-        background: p.color,
+        background: '#2A353D',
         padding: '8px 16px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
       }}>
-        <span style={{ color: '#fff', fontWeight: 700, fontSize: 13, letterSpacing: 1, textTransform: 'uppercase' }}>
-          🏭 Акция от {p.brandName}
+        <span style={{ color: '#DDE5E9', fontWeight: 600, fontSize: 13, letterSpacing: 0.5, textTransform: 'uppercase' }}>
+          Акция от {p.brandName}
         </span>
         <button
+          type="button"
+          aria-label="Закрыть"
           onClick={() => setDismissed(true)}
           style={{
             background: 'rgba(255,255,255,.2)',
@@ -91,29 +94,29 @@ export function PromosBanner() {
             alignItems: 'center',
             justifyContent: 'center',
           }}
-        >✕</button>
+        >×</button>
       </div>
 
       {/* Body */}
       <div style={{
-        background: '#fff',
+        background: '#1B2329',
         padding: '16px',
       }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
-          <span style={{ fontSize: 32 }}>{p.emoji}</span>
           <div>
             <div style={{
               fontFamily: 'var(--fh,sans-serif)',
               fontWeight: 800,
               fontSize: 15,
-              color: 'var(--text,#1A1916)',
+              color: '#fff',
+              letterSpacing: '-.01em',
               marginBottom: 4,
             }}>{p.title}</div>
             {p.discount && (
               <span style={{
                 display: 'inline-block',
-                background: p.color,
-                color: '#fff',
+                background: '#E8531D',
+                color: '#12171A',
                 fontSize: 12,
                 fontWeight: 700,
                 padding: '2px 8px',
@@ -121,7 +124,7 @@ export function PromosBanner() {
                 marginBottom: 6,
               }}>{p.discount}</span>
             )}
-            <div style={{ fontSize: 13, color: 'var(--muted,#7B7772)', lineHeight: 1.5 }}>
+            <div style={{ fontSize: 13, color: '#C9D5DA', lineHeight: 1.5 }}>
               {p.desc}
             </div>
           </div>
@@ -135,9 +138,9 @@ export function PromosBanner() {
             display: 'block',
             textAlign: 'center',
             padding: '10px',
-            background: p.color,
-            color: '#fff',
-            borderRadius: 10,
+            background: '#E8531D',
+            color: '#12171A',
+            borderRadius: 8,
             fontWeight: 700,
             fontSize: 14,
             textDecoration: 'none',
@@ -157,7 +160,7 @@ export function PromosBanner() {
                   width: i === idx ? 18 : 6,
                   height: 6,
                   borderRadius: 3,
-                  background: i === idx ? p.color : '#ddd',
+                  background: i === idx ? '#E8531D' : 'rgba(255,255,255,.25)',
                   transition: 'all .3s',
                   cursor: 'pointer',
                 }}

@@ -45,7 +45,7 @@ export function ExitIntentModal() {
       }}>
         <div style={{
           background: 'var(--surface)',
-          borderRadius: 24,
+          borderRadius: 10,
           width: '100%',
           maxWidth: 440,
           overflow: 'hidden',
@@ -67,7 +67,6 @@ export function ExitIntentModal() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>✕</button>
 
-            <div style={{ fontSize: 46, marginBottom: 8 }}>🛑</div>
             <div style={{ fontFamily: 'var(--fh)', fontSize: 22, fontWeight: 800, marginBottom: 6, lineHeight: 1.2 }}>
               Подождите! Уходите без скидки?
             </div>
@@ -97,7 +96,7 @@ export function ExitIntentModal() {
                 fontWeight: tab === t ? 700 : 400,
                 fontSize: 14, cursor: 'pointer', transition: 'all .15s',
               }}>
-                {t === 'bonus' ? '🎁 Бонусная карта' : '📞 Перезвоните мне'}
+                {t === 'bonus' ? 'Бонусная карта' : 'Перезвоните мне'}
               </button>
             ))}
           </div>
@@ -107,12 +106,12 @@ export function ExitIntentModal() {
               <>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
                   {[
-                    { icon: '💳', text: '15 000 баллов на карту — сразу при оформлении' },
-                    { icon: '📦', text: 'Кэшбэк 0.5% с каждой покупки' },
-                    { icon: '🔧', text: 'Бесплатный выезд замерщика' },
+                    { text: '15 000 баллов на карту — сразу при оформлении' },
+                    { text: 'Кэшбэк 0.5% с каждой покупки' },
+                    { text: 'Бесплатный выезд замерщика' },
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14.5 }}>
-                      <span style={{ fontSize: 20, flexShrink: 0 }}>{item.icon}</span>
+                      <span aria-hidden="true" style={{ width: 8, height: 8, background: '#E8531D', flexShrink: 0 }} />
                       <span>{item.text}</span>
                     </div>
                   ))}
@@ -129,7 +128,7 @@ export function ExitIntentModal() {
                   onMouseEnter={e => e.currentTarget.style.filter = 'brightness(1.08)'}
                   onMouseLeave={e => e.currentTarget.style.filter = 'brightness(1)'}
                 >
-                  🎁 Получить 5 000 ₽ бонусами
+                  Получить 5 000 ₽ бонусами
                 </button>
               </>
             )}
@@ -138,7 +137,7 @@ export function ExitIntentModal() {
               <>
                 {sent ? (
                   <div style={{ textAlign: 'center', padding: '20px 0' }}>
-                    <div style={{ fontSize: 48, marginBottom: 12 }}>✅</div>
+                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--success)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg></div>
                     <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 6 }}>Заявка принята!</div>
                     <div style={{ fontSize: 14, color: 'var(--muted)' }}>Перезвоним в течение 15 минут</div>
                   </div>
@@ -163,7 +162,7 @@ export function ExitIntentModal() {
                         fontSize: 15.5, fontWeight: 800, cursor: 'pointer',
                       }}
                     >
-                      📞 Перезвоните мне
+                      Перезвоните мне
                     </button>
                     <p style={{ fontSize: 11.5, color: 'var(--muted)', marginTop: 8, textAlign: 'center' }}>
                       Нажимая кнопку, вы соглашаетесь с обработкой персональных данных (ФЗ-152)

@@ -4,6 +4,24 @@ import { usePathname } from 'next/navigation'
 import { formatPhone, normalizePhone } from '@/lib/phone'
 import { useUI } from '@/context/UIContext'
 
+// SVG-иконки (вместо эмодзи): обводка currentColor, размер задаёт обёртка
+const svgProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
+const IconChat = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} {...svgProps}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z" /></svg>
+)
+const IconPhone = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} {...svgProps}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+)
+const IconSend = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} {...svgProps}><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+)
+const IconClose = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} {...svgProps}><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+)
+const IconCheck = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} {...svgProps}><polyline points="20 6 9 17 4 12" /></svg>
+)
+
 interface Message {
   id: string
   text: string
@@ -197,12 +215,12 @@ function CallbackForm({ onClose }: { onClose: () => void }) {
 
   if (sent) return (
     <div style={{ padding: '32px 20px', textAlign: 'center' }}>
-      <div style={{ fontSize: 48, marginBottom: 12 }}>✅</div>
+      <div style={{ color: 'var(--success)', display: 'flex', justifyContent: 'center', marginBottom: 12 }}><IconCheck size={44} /></div>
       <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 8 }}>Заявка принята!</div>
-      <div style={{ color: '#7B7772', fontSize: 14 }}>Перезвоним в течение 15 минут</div>
+      <div style={{ color: '#5A666D', fontSize: 14 }}>Перезвоним в течение 15 минут</div>
       <button onClick={onClose} style={{
-        marginTop: 20, padding: '10px 24px', background: '#C8102E',
-        color: '#fff', border: 'none', borderRadius: 10, fontWeight: 700, cursor: 'pointer',
+        marginTop: 20, padding: '10px 24px', background: '#E8531D',
+        color: '#12171A', border: 'none', borderRadius: 10, fontWeight: 700, cursor: 'pointer',
       }}>Закрыть</button>
     </div>
   )
@@ -210,7 +228,7 @@ function CallbackForm({ onClose }: { onClose: () => void }) {
   return (
     <div style={{ padding: '20px' }}>
       <div style={{ fontWeight: 700, fontSize: 15.5, marginBottom: 4 }}>Обратный звонок</div>
-      <div style={{ fontSize: 13, color: '#7B7772', marginBottom: 16 }}>Перезвоним в течение 15 минут</div>
+      <div style={{ fontSize: 13, color: '#5A666D', marginBottom: 16 }}>Перезвоним в течение 15 минут</div>
       <input
         value={name} onChange={e => setName(e.target.value)}
         placeholder="Ваше имя"
@@ -223,7 +241,7 @@ function CallbackForm({ onClose }: { onClose: () => void }) {
         style={{ width: '100%', border: '1px solid #C9D0CD', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', marginBottom: 14, boxSizing: 'border-box' }}
       />
       <button onClick={send} disabled={!normalizePhone(phone) || sending} style={{
-        width: '100%', padding: '12px', background: '#C8102E', color: '#fff',
+        width: '100%', padding: '12px', background: '#E8531D', color: '#12171A',
         border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 15, cursor: 'pointer',
         opacity: normalizePhone(phone) && !sending ? 1 : 0.5,
       }}>{sending ? 'Отправляем...' : 'Перезвоните мне'}</button>
@@ -255,7 +273,7 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
     if (stored.length) setMessages(stored)
     if (n && !(prefillNonce > 0 && prefill)) {
       setName(n); setNameSet(true)
-      if (!stored.length) setMessages([{ id: 'welcome', text: `Привет, ${n}! 👋 Напишите вопрос — ответим в течение нескольких минут.`, from: 'manager', ts: Date.now() }])
+      if (!stored.length) setMessages([{ id: 'welcome', text: `Привет, ${n}! Напишите вопрос — ответим в течение нескольких минут.`, from: 'manager', ts: Date.now() }])
     }
   }, [])
 
@@ -278,7 +296,7 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
     askNotifyPermission()
     setName(n); setNameSet(true)
     setMessages(prev => [
-      ...(prev.some(m => m.id === 'welcome') ? [] : [{ id: 'welcome', text: `Привет, ${n}! 👋 Ваш вопрос отправлен — ответим в течение нескольких минут.`, from: 'manager' as const, ts: Date.now() }]),
+      ...(prev.some(m => m.id === 'welcome') ? [] : [{ id: 'welcome', text: `Привет, ${n}! Ваш вопрос отправлен — ответим в течение нескольких минут.`, from: 'manager' as const, ts: Date.now() }]),
       ...prev.filter(m => m.id !== 'welcome'),
       { id: `vis-${Date.now()}`, text: prefill, from: 'visitor' as const, ts: Date.now() },
     ])
@@ -325,7 +343,7 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
     try { sessionStorage.setItem('plt_chat_name', name.trim()); sessionStorage.setItem(STARTED_KEY, '1') } catch {}
     askNotifyPermission()
     setNameSet(true)
-    setMessages([{ id: 'welcome', text: `Привет, ${name.trim()}! 👋 Напишите вопрос — ответим в течение нескольких минут.`, from: 'manager', ts: Date.now() }])
+    setMessages([{ id: 'welcome', text: `Привет, ${name.trim()}! Напишите вопрос — ответим в течение нескольких минут.`, from: 'manager', ts: Date.now() }])
   }
 
   const send = async () => {
@@ -359,19 +377,18 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
 
   return (
     <>
-      <div style={{ flex: 1, overflowY: 'auto', padding: '12px', background: '#f5f5f5', display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '12px', background: '#ECEEEB', display: 'flex', flexDirection: 'column', gap: 8 }}>
         {!nameSet ? (
-          <div style={{ textAlign: 'center', color: '#7B7772', fontSize: 14, marginTop: 30 }}>
-            <div style={{ fontSize: 36, marginBottom: 10 }}>👋</div>
-            <div style={{ fontWeight: 700, marginBottom: 6, color: '#1A1916' }}>Напишите нам!</div>
+          <div style={{ textAlign: 'center', color: '#5A666D', fontSize: 14, marginTop: 30 }}>
+            <div style={{ fontWeight: 700, marginBottom: 6, color: '#12171A' }}>Напишите нам!</div>
             <div>Введите ваше имя, чтобы начать чат</div>
           </div>
         ) : messages.map(m => (
           <div key={m.id} style={{ display: 'flex', justifyContent: m.from === 'visitor' ? 'flex-end' : 'flex-start' }}>
             <div style={{
               maxWidth: '80%',
-              background: m.from === 'visitor' ? '#1B2329' : '#fff',
-              color: m.from === 'visitor' ? '#fff' : '#1A1916',
+              background: m.from === 'visitor' ? '#1B2329' : '#E1E5E1',
+              color: m.from === 'visitor' ? '#fff' : '#12171A',
               borderRadius: m.from === 'visitor' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
               padding: '8px 12px', fontSize: 14, lineHeight: 1.5, boxShadow: '0 1px 4px rgba(0,0,0,.1)',
             }}>
@@ -382,7 +399,7 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
         ))}
         {nameSet && waitingText && (
           <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
-            <div style={{ background: '#fff', borderRadius: '16px 16px 16px 4px', padding: '8px 14px', fontSize: 13, color: '#7B7772', boxShadow: '0 1px 4px rgba(0,0,0,.1)', display: 'flex', alignItems: 'center', gap: 8, maxWidth: '85%' }}>
+            <div style={{ background: '#E1E5E1', borderRadius: '16px 16px 16px 4px', padding: '8px 14px', fontSize: 13, color: '#5A666D', boxShadow: '0 1px 4px rgba(0,0,0,.1)', display: 'flex', alignItems: 'center', gap: 8, maxWidth: '85%' }}>
               <span className="plt-dots" aria-hidden><i /><i /><i /></span>
               <span>{waitingText}</span>
             </div>
@@ -391,17 +408,17 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
         <div ref={bottomRef} />
       </div>
 
-      <div style={{ padding: '10px 12px', background: '#fff', borderTop: '1px solid #eee', display: 'flex', gap: 8, alignItems: 'flex-end' }}>
+      <div style={{ padding: '10px 12px', background: '#ECEEEB', borderTop: '1px solid #C9D0CD', display: 'flex', gap: 8, alignItems: 'flex-end' }}>
         {!nameSet ? (
           <>
             <input value={name} onChange={e => setName(e.target.value)} onKeyDown={handleKey}
               placeholder="Ваше имя..."
               style={{ flex: 1, border: '1px solid #C9D0CD', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none' }} />
             <button onClick={startChat} disabled={!name.trim()} style={{
-              background: '#229ED9', border: 'none', color: '#fff', width: 38, height: 38,
+              background: '#E8531D', border: 'none', color: '#12171A', width: 38, height: 38,
               borderRadius: 10, fontSize: 18, cursor: 'pointer', opacity: name.trim() ? 1 : 0.5,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>→</button>
+            }} aria-label="Начать чат">→</button>
           </>
         ) : (
           <>
@@ -409,15 +426,15 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
               placeholder="Написать сообщение..." rows={1}
               style={{ flex: 1, border: '1px solid #C9D0CD', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', resize: 'none', maxHeight: 80, overflowY: 'auto' }} />
             <button onClick={send} disabled={!input.trim() || sending} style={{
-              background: '#229ED9', border: 'none', color: '#fff', width: 38, height: 38,
+              background: '#E8531D', border: 'none', color: '#12171A', width: 38, height: 38,
               borderRadius: 10, fontSize: 16, cursor: 'pointer',
               opacity: input.trim() && !sending ? 1 : 0.5,
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-            }}>▲</button>
+            }} aria-label="Отправить"><IconSend size={18} /></button>
           </>
         )}
       </div>
-      <div style={{ textAlign: 'center', fontSize: 11, color: '#aaa', padding: '4px 0 8px' }}>Powered by Telegram · PLATFORMA</div>
+      <div style={{ textAlign: 'center', fontSize: 11, color: '#5A666D', padding: '4px 0 8px' }}>Powered by Telegram · PLATFORMA</div>
     </>
   )
 }
@@ -484,7 +501,7 @@ export function TelegramChat() {
     if (unread <= 0 || panel === 'chat') return
     const orig = document.title
     let on = false
-    const iv = setInterval(() => { on = !on; document.title = on ? '💬 Новый ответ — PLATFORMA' : orig }, 1000)
+    const iv = setInterval(() => { on = !on; document.title = on ? 'Новый ответ — PLATFORMA' : orig }, 1000)
     return () => { clearInterval(iv); document.title = orig }
   }, [unread, panel])
   const closeAll = () => { setPanel(null); setMenuOpen(false); ctx.closeChat() }
@@ -498,9 +515,9 @@ export function TelegramChat() {
   }, [ctx.chatNonce])
 
   const MENU_ITEMS = [
-    { id: 'chat', icon: '💬', label: 'Написать в чат', color: '#229ED9', action: () => openPanel('chat') },
-    { id: 'callback', icon: '📞', label: 'Обратный звонок', color: '#1B2329', action: () => openPanel('callback') },
-    { id: 'tg', icon: '✈️', label: 'Telegram', color: '#229ED9', action: () => { window.open('https://t.me/bot_pumpdump_bot', '_blank'); setMenuOpen(false) } },
+    { id: 'chat', icon: <IconChat />, label: 'Написать в чат', color: '#E8531D', fg: '#12171A', action: () => openPanel('chat') },
+    { id: 'callback', icon: <IconPhone />, label: 'Обратный звонок', color: '#2A353D', fg: '#fff', action: () => openPanel('callback') },
+    { id: 'tg', icon: <IconSend />, label: 'Telegram', color: '#2A353D', fg: '#fff', action: () => { window.open('https://t.me/bot_pumpdump_bot', '_blank'); setMenuOpen(false) } },
   ]
 
   return (
@@ -508,7 +525,7 @@ export function TelegramChat() {
       <style>{`
         @keyframes chatIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
         .plt-dots{display:inline-flex;gap:3px;align-items:center}
-        .plt-dots i{width:6px;height:6px;border-radius:50%;background:#229ED9;opacity:.35;animation:pltDot 1.2s infinite ease-in-out}
+        .plt-dots i{width:6px;height:6px;border-radius:50%;background:#5A666D;opacity:.35;animation:pltDot 1.2s infinite ease-in-out}
         .plt-dots i:nth-child(2){animation-delay:.2s}
         .plt-dots i:nth-child(3){animation-delay:.4s}
         @keyframes pltDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
@@ -522,17 +539,17 @@ export function TelegramChat() {
         style={{
           position: 'fixed', bottom: 24, right: 24, zIndex: 600,
           width: 56, height: 56, borderRadius: '50%',
-          background: panel || menuOpen ? '#555' : '#E8531D',
-          border: 'none', color: '#fff', fontSize: 24, cursor: 'pointer',
+          background: panel || menuOpen ? '#2A353D' : '#E8531D',
+          border: 'none', color: panel || menuOpen ? '#fff' : '#12171A', fontSize: 24, cursor: 'pointer',
           boxShadow: '0 4px 20px rgba(0,0,0,.3)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           transition: 'background .2s, transform .2s',
         }}
       >
-        {panel || menuOpen ? '✕' : '💬'}
+        {panel || menuOpen ? <IconClose size={24} /> : <IconChat size={26} />}
         {unread > 0 && !panel && !menuOpen && (
           <span style={{
-            position: 'absolute', top: -4, right: -4, background: '#e74c3c', color: '#fff',
+            position: 'absolute', top: -4, right: -4, background: '#E8531D', color: '#12171A',
             fontSize: 12, fontWeight: 700, minWidth: 18, height: 18, borderRadius: 9,
             display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px',
           }}>{unread}</span>
@@ -545,12 +562,12 @@ export function TelegramChat() {
           onClick={() => openPanel('chat')}
           style={{
             position: 'fixed', bottom: 90, right: 24, zIndex: 599, maxWidth: 'min(300px, calc(100vw - 48px))',
-            background: '#fff', border: 'none', borderRadius: 16, padding: '12px 14px', textAlign: 'left',
+            background: '#1B2329', border: '1px solid rgba(255,255,255,.1)', borderRadius: 10, padding: '12px 14px', textAlign: 'left',
             boxShadow: '0 8px 30px rgba(0,0,0,.22)', cursor: 'pointer', animation: 'chatIn .3s both',
           }}
         >
-          <div style={{ fontSize: 12, color: '#229ED9', fontWeight: 700, marginBottom: 3 }}>Менеджер PLATFORMA</div>
-          <div style={{ fontSize: 13.5, color: '#1A1916', lineHeight: 1.4 }}>{preview}</div>
+          <div style={{ fontSize: 12, color: '#FF6A33', fontWeight: 700, marginBottom: 3 }}>Менеджер PLATFORMA</div>
+          <div style={{ fontSize: 13.5, color: '#fff', lineHeight: 1.4 }}>{preview}</div>
         </button>
       )}
 
@@ -560,19 +577,19 @@ export function TelegramChat() {
           {MENU_ITEMS.map((item, i) => (
             <button key={item.id} onClick={item.action} style={{
               display: 'flex', alignItems: 'center', gap: 10,
-              background: '#fff', border: 'none', borderRadius: 28,
+              background: '#1B2329', border: '1px solid rgba(255,255,255,.1)', borderRadius: 28,
               padding: '10px 16px 10px 12px',
-              boxShadow: '0 4px 20px rgba(0,0,0,.18)',
+              boxShadow: '0 4px 20px rgba(0,0,0,.25)',
               cursor: 'pointer', whiteSpace: 'nowrap',
               animation: `menuItemIn .25s ${i * 0.06}s both`,
             }}>
               <span style={{
                 width: 34, height: 34, borderRadius: '50%',
-                background: item.color, color: '#fff', fontSize: 16,
+                background: item.color, color: item.fg, fontSize: 16,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
               }}>{item.icon}</span>
-              <span style={{ fontWeight: 600, fontSize: 14, color: '#1A1916' }}>{item.label}</span>
+              <span style={{ fontWeight: 600, fontSize: 14, color: '#fff' }}>{item.label}</span>
             </button>
           ))}
         </div>
@@ -584,16 +601,14 @@ export function TelegramChat() {
           position: 'fixed', bottom: 90, right: 24, zIndex: 600,
           width: 340, maxWidth: 'calc(100vw - 32px)',
           height: panel === 'callback' ? 'auto' : 480,
-          borderRadius: 20, background: '#fff',
-          boxShadow: '0 12px 60px rgba(0,0,0,.25)',
+          borderRadius: 10, background: '#ECEEEB',
+          boxShadow: '0 12px 32px rgba(0,0,0,.3)',
           display: 'flex', flexDirection: 'column', overflow: 'hidden',
           animation: 'chatIn .3s cubic-bezier(0.22,1,0.36,1)',
         }}>
           {/* Header */}
           <div style={{
-            background: panel === 'callback'
-              ? '#1B2329'
-              : '#1B2329',
+            background: '#1B2329',
             padding: '14px 16px', color: '#fff',
             display: 'flex', alignItems: 'center', gap: 10,
           }}>
@@ -601,7 +616,7 @@ export function TelegramChat() {
               width: 40, height: 40, borderRadius: '50%', background: 'rgba(255,255,255,.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20,
             }}>
-              {panel === 'callback' ? '📞' : '👷'}
+              {panel === 'callback' ? <IconPhone size={20} /> : <IconChat size={20} />}
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 700, fontSize: 15 }}>
@@ -613,9 +628,9 @@ export function TelegramChat() {
             </div>
             <button onClick={closeAll} style={{
               background: 'rgba(255,255,255,.2)', border: 'none', color: '#fff',
-              width: 28, height: 28, borderRadius: '50%', fontSize: 15, cursor: 'pointer',
+              width: 28, height: 28, borderRadius: '50%', fontSize: 18, cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>✕</button>
+            }} aria-label="Закрыть">×</button>
           </div>
 
           {panel === 'callback' ? (

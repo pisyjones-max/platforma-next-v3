@@ -46,7 +46,7 @@
   --fb:       var(--font);
   --r:        8px;
   --rl:       12px;
-  --hdr:      58px;
+  --hdr:      64px;
   --mobnav:   64px;
 }
 
@@ -82,10 +82,16 @@ input, select, textarea { font-family: var(--fb); }
   display: flex; align-items: center; gap: 12px; padding: 0 20px;
 }
 
-.logo { font-family: var(--fh); font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; flex-shrink: 0; }
-.logo em { color: #E8531D; font-style: normal; }
+.logo { font-family: var(--fh); font-size: 20px; font-weight: 800; letter-spacing: .01em; color: #fff; white-space: nowrap; flex-shrink: 0; }
+.logo em { color: var(--steel); font-style: italic; font-weight: 500; }
 
 .hdr-nav { display: flex; }
+.hdr-navlink {
+  padding: 0 12px; height: 34px; display: flex; align-items: center;
+  font-size: 14px; font-weight: 500; color: #C9D5DA;
+  border-bottom: 2px solid transparent; transition: color .15s, border-color .15s;
+}
+.hdr-navlink:hover { color: #fff; border-bottom-color: var(--accent); }
 .hbt-quick { display: flex; align-items: center; }
 
 /* Поиск */
@@ -1730,36 +1736,19 @@ main { flex: 1; }
 
 /* ══ БЕГУЩАЯ СТРОКА «ТЕЛЕФОН НЕ ПРИНИМАЕТ ЗАКАЗЫ» (вверху всех страниц) ═══════ */
 .pnb {
-  position: relative; overflow: hidden;
-  background: #B45309; color: #fff;
-  font-size: 13.5px; font-weight: 600; line-height: 1;
-  height: 36px; display: flex; align-items: center;
+  background: var(--slate-2); color: #DDE5E9;
+  font-size: 14px; font-weight: 400; line-height: 1.4;
 }
-.pnb-track {
-  display: flex; align-items: center; width: max-content;
-  animation: pnb-scroll 38s linear infinite;
-}
-.pnb:hover .pnb-track { animation-play-state: paused; }
-.pnb-item { display: inline-flex; align-items: center; gap: 14px; padding-right: 64px; white-space: nowrap; }
+.pnb-track { display: block; padding: 8px var(--gutter); max-width: var(--max); margin: 0 auto; }
+.pnb-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* Остальные копии текста нужны были только для бегущей строки — в новом дизайне плашка статичная */
+.pnb-item:not(:first-child) { display: none; }
 .pnb-btn {
-  background: rgba(255,255,255,.2); color: #fff; border: 0; cursor: pointer;
-  font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 6px;
+  background: none; color: #fff; border: 0; cursor: pointer; white-space: nowrap;
+  font: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0;
 }
-.pnb-btn:hover { background: rgba(255,255,255,.32); }
-@keyframes pnb-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-25%); }
-}
-@media (max-width: 640px) {
-  .pnb { font-size: 12.5px; height: 34px; }
-  .pnb-track { animation-duration: 30s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pnb { height: auto; padding: 8px 12px; }
-  .pnb-track { animation: none; width: auto; flex-wrap: wrap; }
-  .pnb-item:not(:first-child) { display: none; }
-  .pnb-item { white-space: normal; padding-right: 0; }
-}
+.pnb-btn:hover { color: var(--steel); }
+@media (max-width: 640px) { .pnb { font-size: 13px; } .pnb-item { flex-wrap: wrap; } }
 
 /* ══ ФИЛЬТРЫ КАТЕГОРИИ (цена / бренд / цвет, как на Ozon) ═════════════════ */
 .cf-aside { width: 250px; max-height: calc(100vh - 32px); overflow-y: auto; }

@@ -29,14 +29,7 @@ export function Header() {
 
       <nav style={{ gap: 4, marginLeft: 16 }} className="hdr-nav">
         {NAV.map(n => (
-          <Link key={n.href} href={n.href} style={{
-            padding: '0 12px', height: 34, display: 'flex', alignItems: 'center',
-            fontSize: 14, fontWeight: 500, color: 'rgba(255,255,255,.7)',
-            borderRadius: 8, transition: 'all .15s',
-          }}
-            onMouseEnter={e => { (e.target as HTMLElement).style.background = 'rgba(255,255,255,.1)'; (e.target as HTMLElement).style.color = '#fff' }}
-            onMouseLeave={e => { (e.target as HTMLElement).style.background = 'none'; (e.target as HTMLElement).style.color = 'rgba(255,255,255,.7)' }}
-          >
+          <Link key={n.href} href={n.href} className="hdr-navlink">
             {n.label}
           </Link>
         ))}
@@ -49,13 +42,13 @@ export function Header() {
         <button onClick={openLoyalty} className="hbt-quick" style={{
           gap: 6, padding: '0 11px', height: 34,
           borderRadius: 8, background: 'rgba(232,83,29,.15)', border: '1px solid rgba(232,83,29,.3)',
-          color: '#E8531D', fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all .15s',
+          color: '#FF6A33', fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all .15s',
           whiteSpace: 'nowrap',
         }}
           onMouseEnter={e => (e.currentTarget.style.background = 'rgba(232,83,29,.25)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'rgba(232,83,29,.15)')}
         >
-          💳 Карта
+          Карта
         </button>
 
         {/* Вызов специалиста */}
@@ -68,7 +61,7 @@ export function Header() {
           onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,.18)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'rgba(255,255,255,.1)')}
         >
-          🔧 Замер
+          Замер
         </button>
 
         {/* Яндекс Карты */}
@@ -81,7 +74,7 @@ export function Header() {
           onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,.18)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'rgba(255,255,255,.1)')}
         >
-          📍 Адрес
+          Адрес
         </a>
 
         {/* Telegram */}
@@ -94,7 +87,7 @@ export function Header() {
           onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,.18)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'rgba(255,255,255,.1)')}
         >
-          💬 TG
+          Telegram
         </a>
 
         {/* MAX */}
@@ -108,7 +101,7 @@ export function Header() {
             onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,.18)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'rgba(255,255,255,.1)')}
           >
-            🟦 MAX
+            MAX
           </a>
         )}
 
@@ -164,20 +157,20 @@ export function Header() {
 
             <div className="mmenu-actions">
               <button onClick={() => { setMmOpen(false); openLoyalty() }}>
-                💳 Карта лояльности
+                Карта лояльности
               </button>
               <button onClick={() => { setMmOpen(false); openConsult() }}>
-                🔧 Вызвать замерщика
+                Вызвать замерщика
               </button>
               <a href={YANDEX_MAPS_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMmOpen(false)}>
-                📍 Адрес на карте
+                Адрес на карте
               </a>
               <a href="https://t.me/platforma_roof" target="_blank" rel="noopener noreferrer" onClick={() => setMmOpen(false)}>
-                💬 Написать в Telegram
+                Написать в Telegram
               </a>
               {MAX_PROFILE_URL && (
                 <a href={MAX_PROFILE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMmOpen(false)}>
-                  🟦 Написать в MAX
+                  Написать в MAX
                 </a>
               )}
             </div>

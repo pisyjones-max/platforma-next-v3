@@ -1,12 +1,12 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import { useUI } from '@/context/UIContext'
 import { useCard } from '@/context/CardContext'
 
 const BANNERS = [
   {
     id: 'loyalty',
-    icon: '💳',
     title: 'Карта лояльности',
     text: '15 000 баллов на карту + кэшбэк с каждой покупки',
     cta: 'Получить карту →',
@@ -15,7 +15,6 @@ const BANNERS = [
   },
   {
     id: 'discount',
-    icon: '🚚',
     title: 'Быстрая доставка',
     text: 'На объект или в пункт выдачи заказов Яндекс Маркета.',
     cta: 'Условия доставки →',
@@ -24,7 +23,6 @@ const BANNERS = [
   },
   {
     id: 'consult',
-    icon: '👷',
     title: 'Бесплатный выезд замерщика',
     text: 'Специалист рассчитает кровлю и подберёт материал. Выезд 0 ₽.',
     cta: 'Вызвать замерщика →',
@@ -36,6 +34,12 @@ const BANNERS = [
 // Этапы: off-screen-left → slide-right (едет к правому краю) → open (у правого края) → slide-out-right → hidden
 type Phase = 'offLeft' | 'slideRight' | 'open' | 'slideOutRight' | 'hidden'
 
+// Карточка товара: /catalog/<категория>/<товар> (группы и бренды лежат в /catalog/group/* и /catalog/brand/*)
+function isProductPath(pathname: string): boolean {
+  const seg = pathname.split('/').filter(Boolean)
+  return seg.length === 3 && seg[0] === 'catalog' && seg[1] !== 'group' && seg[1] !== 'brand'
+}
+
 const FIRST_DELAY = 1000
 const SHOW_DURATION = 12_000
 const INTERVAL = 50_000
@@ -43,6 +47,11 @@ const INTERVAL = 50_000
 export function PromoBanner() {
   const { openLoyalty, openConsult } = useUI()
   const { hasCard } = useCard()
+  const pathname = usePathname()
+  const onProduct = isProductPath(pathname)
+  // На карточке товара окно само не открывается (закрывает «В корзину»): остаётся вкладка, окно открывается по клику
+  const [openFor, setOpenFor] = useState<string | null>(null)
+  const manualOpen = openFor === pathname
   const banners = hasCard ? BANNERS.filter(b => b.id !== 'loyalty') : BANNERS
   const [bannerIdx, setBannerIdx] = useState(0)
   const [phase, setPhase] = useState<Phase>('hidden')
@@ -72,7 +81,7 @@ export function PromoBanner() {
   }, [])
 
   useEffect(() => {
-    if (isMobile || dismissed) return
+    if (isMobile || dismissed || onProduct) return
 
     const runCycle = () => {
       clearTimers()
@@ -100,13 +109,14 @@ export function PromoBanner() {
 
     return () => { clearTimeout(first); clearTimers() }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isMobile, dismissed])
+  }, [isMobile, dismissed, onProduct])
 
   if (isMobile || dismissed || banners.length === 0) return null
 
   const banner = banners[bannerIdx]
 
   const dismiss = () => {
+    if (onProduct) { setOpenFor(null); return }
     clearTimers()
     setPhase('slideOutRight')
     try { localStorage.setItem('plt_promo_off', String(Date.now())) } catch {}
@@ -114,6 +124,7 @@ export function PromoBanner() {
   }
 
   const handleCta = () => {
+    if (onProduct) setOpenFor(null)
     clearTimers()
     setPhase('slideOutRight')
     after(350, () => {
@@ -125,6 +136,7 @@ export function PromoBanner() {
   }
 
   const toggleOpen = () => {
+    if (onProduct) { setOpenFor(cur => (cur === pathname ? null : pathname)); return }
     if (phase === 'open') {
       clearTimers()
       setPhase('slideOutRight')
@@ -138,12 +150,13 @@ export function PromoBanner() {
 
   // translateX: offLeft = -120vw (за левым краем), slideRight → 0 (у правого края), open = 0, slideOutRight = +120vw
   const tx =
-    phase === 'offLeft' ? '-120vw'
+    onProduct ? (manualOpen ? '0' : '350px')
+    : phase === 'offLeft' ? '-120vw'
     : phase === 'hidden' ? '120vw'
     : phase === 'slideOutRight' ? '120vw'
     : '0'
 
-  const animated = phase !== 'offLeft' && phase !== 'hidden'
+  const animated = onProduct || (phase !== 'offLeft' && phase !== 'hidden')
 
   return (
     <div
@@ -158,44 +171,45 @@ export function PromoBanner() {
         filter: 'drop-shadow(0 8px 32px rgba(0,0,0,0.5))',
       }}
     >
-      {/* Таб — торчит слева от баннера чтобы кликнуть */}
-      <div
+      {/* Вкладка «Акции» — торчит слева от окна */}
+      <button
+        type="button"
         onClick={toggleOpen}
+        aria-label="Акции"
+        aria-expanded={onProduct ? manualOpen : phase === 'open'}
         style={{
           position: 'absolute',
           left: -44,
           top: '50%',
           transform: 'translateY(-50%)',
           background: '#1B2329',
-          borderRadius: '12px 0 0 12px',
+          borderRadius: '8px 0 0 8px',
           width: 44,
           height: 100,
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
-          border: '1px solid rgba(232,83,29,.3)',
+          border: '1px solid rgba(255,255,255,.1)',
           borderRight: 'none',
-          gap: 6,
-          boxShadow: '-4px 0 16px rgba(0,0,0,.3)',
+          padding: 0,
+          color: '#fff',
+          font: 'inherit',
         }}
       >
-        <span style={{ fontSize: 20 }}>{banner.icon}</span>
         <span style={{
-          fontSize: 10, color: 'rgba(255,255,255,.85)', fontWeight: 700,
-          writingMode: 'vertical-rl', transform: 'rotate(180deg)',
-          letterSpacing: 1, textTransform: 'uppercase',
-        }}>акция</span>
-      </div>
+          fontSize: 14, color: '#fff', fontWeight: 600,
+          writingMode: 'vertical-rl',
+        }}>Акции</span>
+      </button>
 
       {/* Тело */}
       <div style={{
         background: '#1B2329',
-        borderRadius: '16px 0 0 16px',
+        borderRadius: '10px 0 0 10px',
         color: '#fff',
         position: 'relative',
-        border: '1px solid rgba(232,83,29,.25)',
+        border: '1px solid rgba(255,255,255,.1)',
         borderRight: 'none',
         overflow: 'hidden',
       }}>
@@ -205,33 +219,28 @@ export function PromoBanner() {
         <div style={{ padding: '18px 20px 20px 20px' }}>
           {/* Бейдж + закрыть */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-            <span style={{
-              background: '#E8531D', color: '#12171A',
-              fontSize: 11, fontWeight: 800, letterSpacing: 1.2,
-              padding: '3px 10px', borderRadius: 20, textTransform: 'uppercase',
-            }}>{banner.badge}</span>
-            <button onClick={e => { e.stopPropagation(); dismiss() }} style={{
+            {banner.badge ? (
+              <span style={{
+                background: '#E8531D', color: '#12171A',
+                fontSize: 11, fontWeight: 800, letterSpacing: 1.2,
+                padding: '3px 10px', borderRadius: 20, textTransform: 'uppercase',
+              }}>{banner.badge}</span>
+            ) : <span />}
+            <button type="button" aria-label="Закрыть" onClick={e => { e.stopPropagation(); dismiss() }} style={{
               background: 'rgba(255,255,255,.12)', border: 'none', color: 'rgba(255,255,255,.7)',
               width: 26, height: 26, borderRadius: '50%',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 14, cursor: 'pointer',
-            }}>✕</button>
+            }}>×</button>
           </div>
 
-          {/* Иконка + текст */}
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 16 }}>
-            <div style={{
-              width: 56, height: 56, borderRadius: 14, flexShrink: 0,
-              background: 'rgba(232,83,29,.15)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30,
-            }}>{banner.icon}</div>
-            <div>
-              <div style={{ fontFamily: 'var(--fh,sans-serif)', fontWeight: 800, fontSize: 16, lineHeight: 1.25, marginBottom: 6 }}>
-                {banner.title}
-              </div>
-              <div style={{ fontSize: 14, opacity: 0.75, lineHeight: 1.6 }}>
-                {banner.text}
-              </div>
+          {/* Текст */}
+          <div style={{ marginBottom: 16 }}>
+            <div style={{ fontFamily: 'var(--fh,sans-serif)', fontWeight: 800, fontSize: 18, lineHeight: 1.25, letterSpacing: '-.01em', marginBottom: 6 }}>
+              {banner.title}
+            </div>
+            <div style={{ fontSize: 14.5, color: '#C9D5DA', lineHeight: 1.55 }}>
+              {banner.text}
             </div>
           </div>
 
@@ -241,13 +250,13 @@ export function PromoBanner() {
             style={{
               width: '100%', padding: '14px 0',
               background: '#E8531D',
-              border: 'none', borderRadius: 12,
+              border: 'none', borderRadius: 8,
               color: '#12171A', fontWeight: 800, fontSize: 14.5,
-              cursor: 'pointer', transition: 'transform .15s, filter .15s',
+              cursor: 'pointer', transition: 'filter .15s',
               letterSpacing: 0.2,
             }}
-            onMouseEnter={e => { e.currentTarget.style.filter = 'brightness(1.08)'; e.currentTarget.style.transform = 'scale(1.02)' }}
-            onMouseLeave={e => { e.currentTarget.style.filter = 'brightness(1)'; e.currentTarget.style.transform = 'scale(1)' }}
+            onMouseEnter={e => { e.currentTarget.style.filter = 'brightness(1.08)' }}
+            onMouseLeave={e => { e.currentTarget.style.filter = 'brightness(1)' }}
           >
             {banner.cta}
           </button>

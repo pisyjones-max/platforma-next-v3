@@ -30,7 +30,7 @@ export function AddedToCartToast({ show, productTitle, onClose, onGoToCart }: Pr
       animation: 'toastIn .3s cubic-bezier(.34,1.4,.64,1) forwards',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <span style={{ fontSize: 22 }}>🛒</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 01-8 0" /></svg>
         <div style={{ flex: 1 }}>
           <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 2 }}>Товар в корзине!</div>
           <div style={{ fontSize: 12, opacity: 0.65, lineHeight: 1.3,
