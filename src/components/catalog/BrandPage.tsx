@@ -255,7 +255,7 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
                   key={i}
                   style={{
                     background: 'var(--surface)',
-                    border: `1.5px solid ${isOpen ? 'rgba(126,204,154,.4)' : 'var(--border)'}`,
+                    border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
                     borderRadius: 14,
                     overflow: 'hidden',
                     transition: 'border-color .2s',
@@ -274,7 +274,7 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
                       {item.q}
                     </span>
                     <span style={{
-                      fontSize: 18, color: isOpen ? '#E8531D' : 'var(--muted)',
+                      fontSize: 18, color: isOpen ? '#B83A0B' : 'var(--muted)',
                       transition: 'transform .25s, color .2s',
                       transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                       flexShrink: 0, lineHeight: 1,
@@ -293,8 +293,8 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
             })}
           </div>
           <div style={{
-            marginTop: 16, padding: '16px 20px', background: 'rgba(126,204,154,.08)',
-            border: '1px solid rgba(126,204,154,.25)', borderRadius: 14,
+            marginTop: 16, padding: '16px 20px', background: 'rgba(232,83,29,.08)',
+            border: '1px solid rgba(232,83,29,.25)', borderRadius: 14,
             display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap',
           }}>
             <span style={{ fontSize: 26 }}>🛠️</span>
@@ -305,8 +305,8 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
             <a
               href="https://t.me/platforma_roof" target="_blank" rel="noopener noreferrer"
               style={{
-                padding: '11px 20px', background: 'linear-gradient(135deg, #E8531D, #4caf70)',
-                borderRadius: 10, color: '#0d1f14', fontWeight: 800, fontSize: 14.5,
+                padding: '11px 20px', background: '#E8531D',
+                borderRadius: 10, color: '#12171A', fontWeight: 800, fontSize: 14.5,
                 textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
               }}
             >

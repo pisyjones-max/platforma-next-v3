@@ -153,7 +153,7 @@ export function GroupsPage({
       {/* Нижний CTA */}
       <div style={{
         marginTop: 48, marginBottom: 16,
-        background: 'linear-gradient(135deg, #1a3828 0%, #253d2b 100%)',
+        background: '#1B2329',
         borderRadius: 20, padding: '32px 28px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         gap: 20, flexWrap: 'wrap', color: '#fff',
@@ -170,7 +170,7 @@ export function GroupsPage({
           {PHONE_CALLS_ENABLED && (
           <a href={`tel:${PHONE_NUMBER}`} style={{
             padding: '12px 22px', borderRadius: 12,
-            background: '#E8531D', color: '#0d1f14',
+            background: '#E8531D', color: '#12171A',
             fontWeight: 800, fontSize: 15, textDecoration: 'none',
           }}>
             📞 Позвонить

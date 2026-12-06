@@ -8,7 +8,7 @@ export function CityConsultButton({ city }: { city: string }) {
       onClick={openConsult}
       style={{
         background: 'var(--accent)',
-        color: '#fff',
+        color: '#12171A',
         border: 'none',
         borderRadius: 12,
         padding: '14px 28px',

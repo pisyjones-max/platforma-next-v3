@@ -166,7 +166,7 @@ export function PromoBanner() {
           left: -44,
           top: '50%',
           transform: 'translateY(-50%)',
-          background: 'linear-gradient(180deg, #2d5a3d 0%, #1a3828 100%)',
+          background: '#1B2329',
           borderRadius: '12px 0 0 12px',
           width: 44,
           height: 100,
@@ -175,7 +175,7 @@ export function PromoBanner() {
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
-          border: '1px solid rgba(126,204,154,.3)',
+          border: '1px solid rgba(232,83,29,.3)',
           borderRight: 'none',
           gap: 6,
           boxShadow: '-4px 0 16px rgba(0,0,0,.3)',
@@ -191,22 +191,22 @@ export function PromoBanner() {
 
       {/* Тело */}
       <div style={{
-        background: 'linear-gradient(145deg, #1a3828 0%, #253d2b 60%, #1e4030 100%)',
+        background: '#1B2329',
         borderRadius: '16px 0 0 16px',
         color: '#fff',
         position: 'relative',
-        border: '1px solid rgba(126,204,154,.25)',
+        border: '1px solid rgba(232,83,29,.25)',
         borderRight: 'none',
         overflow: 'hidden',
       }}>
         {/* Верхняя акцентная полоса */}
-        <div style={{ height: 4, background: 'linear-gradient(90deg, #E8531D 0%, #4caf70 100%)' }} />
+        <div style={{ height: 4, background: '#E8531D' }} />
 
         <div style={{ padding: '18px 20px 20px 20px' }}>
           {/* Бейдж + закрыть */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
             <span style={{
-              background: '#E8531D', color: '#0d1f14',
+              background: '#E8531D', color: '#12171A',
               fontSize: 11, fontWeight: 800, letterSpacing: 1.2,
               padding: '3px 10px', borderRadius: 20, textTransform: 'uppercase',
             }}>{banner.badge}</span>
@@ -222,7 +222,7 @@ export function PromoBanner() {
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 16 }}>
             <div style={{
               width: 56, height: 56, borderRadius: 14, flexShrink: 0,
-              background: 'rgba(126,204,154,.15)',
+              background: 'rgba(232,83,29,.15)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30,
             }}>{banner.icon}</div>
             <div>
@@ -240,9 +240,9 @@ export function PromoBanner() {
             onClick={handleCta}
             style={{
               width: '100%', padding: '14px 0',
-              background: 'linear-gradient(135deg, #E8531D 0%, #5ab87a 100%)',
+              background: '#E8531D',
               border: 'none', borderRadius: 12,
-              color: '#0d1f14', fontWeight: 800, fontSize: 14.5,
+              color: '#12171A', fontWeight: 800, fontSize: 14.5,
               cursor: 'pointer', transition: 'transform .15s, filter .15s',
               letterSpacing: 0.2,
             }}

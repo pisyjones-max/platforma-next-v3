@@ -48,12 +48,12 @@ export function Header() {
         {/* Карта лояльности — на мобиле уезжает в бургер-меню */}
         <button onClick={openLoyalty} className="hbt-quick" style={{
           gap: 6, padding: '0 11px', height: 34,
-          borderRadius: 8, background: 'rgba(200,150,12,.15)', border: '1px solid rgba(200,150,12,.3)',
+          borderRadius: 8, background: 'rgba(232,83,29,.15)', border: '1px solid rgba(232,83,29,.3)',
           color: '#E8531D', fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all .15s',
           whiteSpace: 'nowrap',
         }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(200,150,12,.25)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'rgba(200,150,12,.15)')}
+          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(232,83,29,.25)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'rgba(232,83,29,.15)')}
         >
           💳 Карта
         </button>

@@ -54,7 +54,7 @@ export function ExitIntentModal() {
         }}>
           {/* Шапка */}
           <div style={{
-            background: 'linear-gradient(135deg, #1a3828 0%, #2d5a3d 100%)',
+            background: '#1B2329',
             padding: '28px 24px 22px',
             textAlign: 'center',
             position: 'relative',
@@ -121,8 +121,8 @@ export function ExitIntentModal() {
                   onClick={() => { closeExit(); openLoyalty() }}
                   style={{
                     width: '100%', height: 52, borderRadius: 12,
-                    background: 'linear-gradient(135deg, #E8531D 0%, #4caf70 100%)',
-                    color: '#0d1f14', border: 'none',
+                    background: '#E8531D',
+                    color: '#12171A', border: 'none',
                     fontSize: 15.5, fontWeight: 800, cursor: 'pointer',
                     transition: 'filter .15s',
                   }}
@@ -158,8 +158,8 @@ export function ExitIntentModal() {
                       onClick={handleCallback}
                       style={{
                         width: '100%', height: 52, borderRadius: 12,
-                        background: 'linear-gradient(135deg, #E8531D 0%, #4caf70 100%)',
-                        color: '#0d1f14', border: 'none',
+                        background: '#E8531D',
+                        color: '#12171A', border: 'none',
                         fontSize: 15.5, fontWeight: 800, cursor: 'pointer',
                       }}
                     >

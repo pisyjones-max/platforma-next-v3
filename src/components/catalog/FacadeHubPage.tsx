@@ -128,7 +128,7 @@ export function FacadeHubPage({ options, faq }: Props) {
                 key={i}
                 style={{
                   background: 'var(--surface)',
-                  border: `1.5px solid ${isOpen ? 'rgba(126,204,154,.4)' : 'var(--border)'}`,
+                  border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
                   borderRadius: 14,
                   overflow: 'hidden',
                   transition: 'border-color .2s',
@@ -147,7 +147,7 @@ export function FacadeHubPage({ options, faq }: Props) {
                     {item.q}
                   </span>
                   <span style={{
-                    fontSize: 18, color: isOpen ? '#E8531D' : 'var(--muted)',
+                    fontSize: 18, color: isOpen ? '#B83A0B' : 'var(--muted)',
                     transition: 'transform .25s, color .2s',
                     transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                     flexShrink: 0, lineHeight: 1,
@@ -169,8 +169,8 @@ export function FacadeHubPage({ options, faq }: Props) {
 
       {/* --- CTA --- */}
       <div style={{
-        marginTop: 32, padding: '24px 28px', background: 'rgba(126,204,154,.08)',
-        border: '1px solid rgba(126,204,154,.25)', borderRadius: 16,
+        marginTop: 32, padding: '24px 28px', background: 'rgba(232,83,29,.08)',
+        border: '1px solid rgba(232,83,29,.25)', borderRadius: 16,
         display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
       }}>
         <span style={{ fontSize: 30 }}>📐</span>
@@ -183,8 +183,8 @@ export function FacadeHubPage({ options, faq }: Props) {
         <a
           href="https://t.me/platforma_roof" target="_blank" rel="noopener noreferrer"
           style={{
-            padding: '12px 24px', background: 'linear-gradient(135deg, #E8531D, #4caf70)',
-            borderRadius: 10, color: '#0d1f14', fontWeight: 800, fontSize: 15,
+            padding: '12px 24px', background: '#E8531D',
+            borderRadius: 10, color: '#12171A', fontWeight: 800, fontSize: 15,
             textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
           }}
         >

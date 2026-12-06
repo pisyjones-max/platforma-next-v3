@@ -59,7 +59,7 @@ export function SosediFunnel() {
           {[1, 2].map(n => (
             <div key={n} style={{
               width: 30, height: 4, borderRadius: 2,
-              background: n <= step ? 'var(--gold)' : 'rgba(255,255,255,0.15)',
+              background: n <= step ? 'var(--accent)' : 'rgba(255,255,255,0.15)',
             }} />
           ))}
         </div>
@@ -67,7 +67,7 @@ export function SosediFunnel() {
         <span style={{
           display: 'inline-block', padding: '5px 14px', borderRadius: 20,
           background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
-          fontSize: 12.5, fontWeight: 700, color: 'var(--gold)', marginBottom: 18,
+          fontSize: 12.5, fontWeight: 700, color: 'var(--accent)', marginBottom: 18,
         }}>
           Помощник на всё время стройки
         </span>
@@ -134,7 +134,7 @@ export function SosediFunnel() {
           <span style={{
             display: 'inline-block', padding: '5px 14px', borderRadius: 20,
             background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
-            fontSize: 12.5, fontWeight: 700, letterSpacing: 0.3, color: 'var(--gold)',
+            fontSize: 12.5, fontWeight: 700, letterSpacing: 0.3, color: 'var(--accent)',
           }}>
             ТОЛЬКО ДЛЯ РАМЕНСКОГО ОКРУГА
           </span>
@@ -145,7 +145,7 @@ export function SosediFunnel() {
           lineHeight: 1.1, textAlign: 'center', margin: '18px 0 12px',
         }}>
           {CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов на стройку —<br />
-          <span style={{ color: 'var(--gold)' }}>бесплатно, за 30 секунд</span>
+          <span style={{ color: 'var(--accent)' }}>бесплатно, за 30 секунд</span>
         </h1>
         <p style={{
           fontSize: 16, color: 'rgba(255,255,255,0.65)', textAlign: 'center',
@@ -177,16 +177,10 @@ export function SosediFunnel() {
         }} className="sosedi-hero-grid">
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <svg viewBox="0 0 340 210" width="100%" style={{ maxWidth: 360 }}>
-              <defs>
-                <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#2a4230" />
-                  <stop offset="100%" stopColor="#2A353D" />
-                </linearGradient>
-              </defs>
-              <rect x="2" y="2" width="336" height="206" rx="18" fill="url(#cardGrad)" stroke="rgba(200,150,12,0.4)" />
-              <circle cx="300" cy="40" r="70" fill="rgba(200,150,12,0.06)" />
+              <rect x="2" y="2" width="336" height="206" rx="18" fill="#1B2329" stroke="rgba(232,83,29,0.4)" />
+              <circle cx="300" cy="40" r="70" fill="rgba(232,83,29,0.06)" />
               <text x="26" y="42" fill="#fff" fontSize="15" fontWeight="800" fontFamily="sans-serif" letterSpacing="1">PLATFORMA</text>
-              <text x="26" y="60" fill="var(--gold)" fontSize="10.5" fontWeight="700" fontFamily="sans-serif" letterSpacing="1.5">КЛУБ СОСЕДЕЙ</text>
+              <text x="26" y="60" fill="var(--accent)" fontSize="10.5" fontWeight="700" fontFamily="sans-serif" letterSpacing="1.5">КЛУБ СОСЕДЕЙ</text>
               <text x="26" y="130" fill="rgba(255,255,255,0.5)" fontSize="9" fontFamily="sans-serif" letterSpacing="1">БАЛАНС</text>
               <text x="26" y="155" fill="#fff" fontSize="26" fontWeight="800" fontFamily="sans-serif">{CARD_WELCOME_BONUS.toLocaleString('ru-RU')} б.</text>
               <text x="26" y="188" fill="rgba(255,255,255,0.55)" fontSize="11" fontFamily="sans-serif" letterSpacing="2">•••• •••• •••• 0000</text>
@@ -228,11 +222,11 @@ export function SosediFunnel() {
             { val: `${REVIEW_BONUS_MIN}–${REVIEW_BONUS_MAX}`, unit: 'баллов', label: 'за фото-отзыв о вашей стройке' },
           ].map((s, i) => (
             <div key={i} style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '22px 16px', textAlign: 'center' }}>
-              <div style={{ fontFamily: 'var(--fh)', fontSize: 'clamp(22px, 6vw, 28px)', fontWeight: 800, color: 'var(--gold)', lineHeight: 1.15, wordBreak: 'break-word' }}>
+              <div style={{ fontFamily: 'var(--fh)', fontSize: 'clamp(22px, 6vw, 28px)', fontWeight: 800, color: 'var(--accent)', lineHeight: 1.15, wordBreak: 'break-word' }}>
                 {s.val}
               </div>
               {s.unit && (
-                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--gold)', marginTop: 2 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent)', marginTop: 2 }}>
                   {s.unit}
                 </div>
               )}
@@ -278,7 +272,7 @@ export function SosediFunnel() {
       </div>
 
       <div style={{ maxWidth: 480, margin: '0 auto', padding: '48px 20px 100px', textAlign: 'center' }}>
-        <a href="#form" style={{ display: 'inline-block', width: '100%', padding: '16px 24px', borderRadius: 14, background: 'var(--gold)', color: '#1a1408', fontFamily: 'var(--fh)', fontWeight: 800, fontSize: 16, textDecoration: 'none' }}>
+        <a href="#form" style={{ display: 'inline-block', width: '100%', padding: '16px 24px', borderRadius: 14, background: 'var(--accent)', color: '#1a1408', fontFamily: 'var(--fh)', fontWeight: 800, fontSize: 16, textDecoration: 'none' }}>
           Забрать {CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов →
         </a>
         {PHONE_CALLS_ENABLED && (
@@ -294,7 +288,7 @@ export function SosediFunnel() {
         background: 'rgba(10,20,14,0.98)', backdropFilter: 'blur(6px)',
         borderTop: '1px solid rgba(255,255,255,0.12)', zIndex: 50,
       }} className="sosedi-sticky-cta">
-        <a href="#form" style={{ display: 'block', textAlign: 'center', padding: '13px', borderRadius: 12, background: 'var(--gold)', color: '#1a1408', fontWeight: 800, fontSize: 14.5, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+        <a href="#form" style={{ display: 'block', textAlign: 'center', padding: '13px', borderRadius: 12, background: 'var(--accent)', color: '#1a1408', fontWeight: 800, fontSize: 14.5, textDecoration: 'none', whiteSpace: 'nowrap' }}>
           Забрать {CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов
         </a>
       </div>

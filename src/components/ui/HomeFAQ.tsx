@@ -24,7 +24,7 @@ export function HomeFAQ() {
               key={i}
               style={{
                 background: 'var(--surface)',
-                border: `1.5px solid ${isOpen ? 'rgba(126,204,154,.4)' : 'var(--border)'}`,
+                border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
                 borderRadius: 14,
                 overflow: 'hidden',
                 transition: 'border-color .2s',
@@ -45,7 +45,7 @@ export function HomeFAQ() {
                   {faq.q}
                 </span>
                 <span style={{
-                  fontSize: 18, color: isOpen ? '#E8531D' : 'var(--muted)',
+                  fontSize: 18, color: isOpen ? '#B83A0B' : 'var(--muted)',
                   transition: 'transform .25s, color .2s',
                   transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                   flexShrink: 0, lineHeight: 1,
@@ -77,8 +77,8 @@ export function HomeFAQ() {
       <div style={{
         marginTop: 20,
         padding: '16px 20px',
-        background: 'rgba(126,204,154,.08)',
-        border: '1px solid rgba(126,204,154,.25)',
+        background: 'rgba(232,83,29,.08)',
+        border: '1px solid rgba(232,83,29,.25)',
         borderRadius: 14,
         display: 'flex',
         alignItems: 'center',
@@ -98,9 +98,9 @@ export function HomeFAQ() {
           rel="noopener noreferrer"
           style={{
             padding: '11px 20px',
-            background: 'linear-gradient(135deg, #E8531D, #4caf70)',
+            background: '#E8531D',
             borderRadius: 10,
-            color: '#0d1f14',
+            color: '#12171A',
             fontWeight: 800,
             fontSize: 14.5,
             textDecoration: 'none',

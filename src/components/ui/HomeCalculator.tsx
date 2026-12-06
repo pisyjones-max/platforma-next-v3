@@ -31,7 +31,7 @@ export function HomeCalculator() {
 
   return (
     <div id="home-calculator" style={{
-      background: 'linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%)',
+      background: 'var(--surface)',
       borderRadius: 20,
       border: '1px solid var(--border)',
       overflow: 'hidden',
@@ -39,7 +39,7 @@ export function HomeCalculator() {
     }}>
       {/* Заголовок */}
       <div style={{
-        background: 'linear-gradient(135deg, #1a3828 0%, #253d2b 100%)',
+        background: '#1B2329',
         padding: '22px 24px 18px',
         color: '#fff',
       }}>
@@ -62,8 +62,8 @@ export function HomeCalculator() {
               display: 'flex', alignItems: 'center', gap: 6,
               padding: '8px 14px', borderRadius: 10,
               border: `2px solid ${mode === m.id ? '#E8531D' : 'var(--border)'}`,
-              background: mode === m.id ? 'rgba(126,204,154,.12)' : 'var(--bg)',
-              color: mode === m.id ? '#3d7a54' : 'var(--muted)',
+              background: mode === m.id ? 'rgba(232,83,29,.12)' : 'var(--bg)',
+              color: mode === m.id ? '#2A353D' : 'var(--muted)',
               fontWeight: mode === m.id ? 700 : 400,
               fontSize: 14, cursor: 'pointer', transition: 'all .15s',
             }}>
@@ -83,9 +83,9 @@ export function HomeCalculator() {
             style={{
               display: 'inline-block',
               padding: '12px 20px',
-              background: 'linear-gradient(135deg, #E8531D, #4caf70)',
+              background: '#E8531D',
               borderRadius: 12,
-              color: '#0d1f14',
+              color: '#12171A',
               fontWeight: 800,
               fontSize: 14.5,
               textDecoration: 'none',

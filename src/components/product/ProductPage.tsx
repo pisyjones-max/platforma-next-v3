@@ -318,7 +318,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
                   <input className="finp" placeholder="+7 (___) ___-__-__" value={callPhone} inputMode="tel"
                     onFocus={() => { if (!callPhone) setCallPhone('+7') }}
                     onChange={e => { setCallPhone(formatPhone(e.target.value)); setCallErr(false) }}
-                    style={{ marginBottom: 8, ...(callErr ? { borderColor: '#E8531D' } : {}) }} />
+                    style={{ marginBottom: 8, ...(callErr ? { borderColor: 'var(--error)' } : {}) }} />
                   <button className="prod-add-btn" onClick={handleCall}>Перезвоните мне</button>
                   <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>
                     Нажимая кнопку, вы соглашаетесь с{' '}
@@ -386,7 +386,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
                   key={i}
                   style={{
                     background: 'var(--surface)',
-                    border: `1.5px solid ${isOpen ? 'rgba(126,204,154,.4)' : 'var(--border)'}`,
+                    border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
                     borderRadius: 14,
                     overflow: 'hidden',
                     transition: 'border-color .2s',
@@ -405,7 +405,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
                       {item.q}
                     </span>
                     <span style={{
-                      fontSize: 18, color: isOpen ? '#E8531D' : 'var(--muted)',
+                      fontSize: 18, color: isOpen ? '#B83A0B' : 'var(--muted)',
                       transition: 'transform .25s, color .2s',
                       transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                       flexShrink: 0, lineHeight: 1,

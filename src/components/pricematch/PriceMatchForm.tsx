@@ -125,7 +125,7 @@ export function PriceMatchForm() {
                 onClick={() => removeFile(i)}
                 style={{
                   position: 'absolute', top: -6, right: -6, width: 20, height: 20, borderRadius: '50%',
-                  background: 'var(--accent)', color: '#fff', border: 'none', fontSize: 12, cursor: 'pointer',
+                  background: 'var(--accent)', color: '#12171A', border: 'none', fontSize: 12, cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}
               >
@@ -164,7 +164,7 @@ export function PriceMatchForm() {
         disabled={status === 'sending'}
         style={{
           marginTop: 4, padding: '13px 20px', borderRadius: 12, border: 'none',
-          background: 'var(--gold)', color: '#241a03',
+          background: 'var(--accent)', color: '#12171A',
           fontWeight: 800, fontSize: 15, cursor: status === 'sending' ? 'default' : 'pointer',
           opacity: status === 'sending' ? 0.7 : 1,
         }}

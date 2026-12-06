@@ -46,7 +46,7 @@ export function AddedToCartToast({ show, productTitle, onClose, onGoToCart }: Pr
       </div>
       <button onClick={onGoToCart} style={{
         width: '100%', height: 38, borderRadius: 10,
-        background: 'var(--accent)', color: '#fff', border: 'none',
+        background: 'var(--accent)', color: '#12171A', border: 'none',
         fontSize: 14, fontWeight: 600, cursor: 'pointer', transition: 'background .15s',
       }}
         onMouseEnter={e => (e.currentTarget.style.background = 'var(--accent-h)')}

@@ -370,7 +370,7 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
           <div key={m.id} style={{ display: 'flex', justifyContent: m.from === 'visitor' ? 'flex-end' : 'flex-start' }}>
             <div style={{
               maxWidth: '80%',
-              background: m.from === 'visitor' ? 'linear-gradient(135deg,#229ED9,#1a7fad)' : '#fff',
+              background: m.from === 'visitor' ? '#1B2329' : '#fff',
               color: m.from === 'visitor' ? '#fff' : '#1A1916',
               borderRadius: m.from === 'visitor' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
               padding: '8px 12px', fontSize: 14, lineHeight: 1.5, boxShadow: '0 1px 4px rgba(0,0,0,.1)',
@@ -499,7 +499,7 @@ export function TelegramChat() {
 
   const MENU_ITEMS = [
     { id: 'chat', icon: '💬', label: 'Написать в чат', color: '#229ED9', action: () => openPanel('chat') },
-    { id: 'callback', icon: '📞', label: 'Обратный звонок', color: '#27ae60', action: () => openPanel('callback') },
+    { id: 'callback', icon: '📞', label: 'Обратный звонок', color: '#1B2329', action: () => openPanel('callback') },
     { id: 'tg', icon: '✈️', label: 'Telegram', color: '#229ED9', action: () => { window.open('https://t.me/bot_pumpdump_bot', '_blank'); setMenuOpen(false) } },
   ]
 
@@ -522,7 +522,7 @@ export function TelegramChat() {
         style={{
           position: 'fixed', bottom: 24, right: 24, zIndex: 600,
           width: 56, height: 56, borderRadius: '50%',
-          background: panel || menuOpen ? '#555' : 'linear-gradient(135deg,#C8102E,#a00d25)',
+          background: panel || menuOpen ? '#555' : '#E8531D',
           border: 'none', color: '#fff', fontSize: 24, cursor: 'pointer',
           boxShadow: '0 4px 20px rgba(0,0,0,.3)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -592,8 +592,8 @@ export function TelegramChat() {
           {/* Header */}
           <div style={{
             background: panel === 'callback'
-              ? 'linear-gradient(135deg,#27ae60,#1e8449)'
-              : 'linear-gradient(135deg,#229ED9,#1a7fad)',
+              ? '#1B2329'
+              : '#1B2329',
             padding: '14px 16px', color: '#fff',
             display: 'flex', alignItems: 'center', gap: 10,
           }}>

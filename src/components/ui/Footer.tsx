@@ -21,8 +21,8 @@ export function Footer() {
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
             flexWrap: 'wrap', textDecoration: 'none',
-            background: 'linear-gradient(90deg, rgba(191,62,34,.12), rgba(191,62,34,.04))',
-            border: '1px solid rgba(191,62,34,.3)', borderRadius: 12,
+            background: 'rgba(232,83,29,.12)',
+            border: '1px solid rgba(232,83,29,.3)', borderRadius: 12,
             padding: '14px 20px', marginBottom: 32,
           }}>
           <span style={{ fontSize: 14, color: 'rgba(255,255,255,.85)', lineHeight: 1.5 }}>
@@ -30,7 +30,7 @@ export function Footer() {
             Нужен <strong style={{ color: '#fff' }}>навес, гараж или ворота</strong>? Наш партнёр «Сталь Крафт» построит под ключ в Раменском округе
           </span>
           <span style={{
-            flexShrink: 0, fontSize: 13, fontWeight: 700, color: '#fff',
+            flexShrink: 0, fontSize: 13, fontWeight: 700, color: '#12171A',
             background: '#E8531D', padding: '8px 16px', borderRadius: 8, whiteSpace: 'nowrap',
           }}>
             Перейти на sk-craft →
