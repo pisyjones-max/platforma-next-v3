@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLATFORMA — кровля и фасад с доставкой по МО</title>
+<meta name="description" content="Кровельные и строительные материалы с доставкой по Московской области.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEEEB;
+  --white:#FAFBFA;
+  --ink:#12171A;
+  --slate:#1B2329;
+  --slate-2:#2A353D;
+  --steel:#9DB0B9;
+  --muted:#5A666D;
+  --line:#C9D0CD;
+  --accent:#E8531D;
+  --accent-text:#B83A0B;
+  --wood:#B08C5F;
+  --wool:#D2BD72;
+  --membrane:#6FB0C2;
+  --vapor:#4C8FAA;
+  --font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --gutter:clamp(16px,4vw,48px);
+  --max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ───── Шапка ───── */
+.notice{background:var(--slate-2);color:#DDE5E9;font-size:14px}
+.notice .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.notice a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.site-head{background:var(--slate);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08)}
+.site-head .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.01em;flex-shrink:0}
+.logo i{font-style:italic;font-weight:500;color:var(--steel)}
+.nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.nav a{color:#C9D5DA;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--accent)}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:15px}
+.head-right .tel{font-weight:600;white-space:nowrap}
+.head-right .msg{color:#C9D5DA}
+.head-right .msg:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-primary:hover{background:#FF6A33}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--slate-2)}
+
+/* ───── Первый экран ───── */
+.hero{background:var(--slate);color:#fff;padding:56px 0 64px}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(34px,5.2vw,64px);line-height:1.03;font-weight:800;letter-spacing:-.025em;max-width:15ch}
+.hero-lead{max-width:44ch;color:#C9D5DA;font-size:18px}
+.hero-lead .num{color:#fff;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.section-drawing{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:48px;align-items:center}
+.drawing{width:100%;height:auto;overflow:visible}
+.drawing .stroke{stroke:#0C1114;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lyr{transition:opacity .2s;transform-box:fill-box;animation:settle .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+@keyframes settle{from{opacity:0;transform:translateY(-18px)}}
+.drawing.has-on .lyr:not(.on){opacity:.28}
+.lyr.on .stroke{stroke:var(--accent);stroke-width:2.4}
+.badge circle{fill:var(--slate);stroke:var(--steel);stroke-width:1.5}
+.badge text{fill:#fff;font:600 13px var(--font);text-anchor:middle;dominant-baseline:central}
+.lyr.on .badge circle{fill:var(--accent);stroke:var(--accent)}
+.lyr.on .badge text{fill:var(--ink)}
+.leader{stroke:var(--steel);stroke-width:1;stroke-dasharray:3 3}
+
+.legend h2{font-size:15px;font-weight:600;color:var(--steel);margin-bottom:6px}
+.legend ol,.legend ul{list-style:none}
+.legend a{display:grid;grid-template-columns:28px 1fr auto;gap:0 10px;align-items:baseline;padding:11px 10px;margin:0 -10px;border-top:1px solid rgba(255,255,255,.12);border-radius:4px;transition:background .15s}
+.legend ul a{grid-template-columns:1fr auto}
+.legend a:hover,.legend a.on{background:rgba(255,255,255,.07)}
+.legend .n{font-weight:600;color:var(--steel);font-variant-numeric:tabular-nums}
+.legend .t{font-weight:600}
+.legend .d{grid-column:2;color:#AEBDC4;font-size:14px;line-height:1.4}
+.legend ul .d{grid-column:1}
+.legend .go{font-size:14px;color:#DDE5E9;white-space:nowrap}
+.legend .go b{color:var(--accent);font-weight:600}
+.legend ul{margin-top:2px}
+.legend .gap{margin-top:18px}
+
+/* ───── Факты ───── */
+.facts{background:var(--ink);color:#fff}
+.facts .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;padding-top:18px;padding-bottom:18px;font-size:15px;color:#C9D5DA}
+.facts b{color:#fff;font-weight:600}
+
+/* ───── Секции ───── */
+section{padding:72px 0}
+h2.title{font-size:clamp(26px,3.2vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:52ch;margin-top:10px}
+
+/* Каталог */
+.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:36px}
+.index h3{font-size:20px;font-weight:800;letter-spacing:-.01em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.index ul{list-style:none}
+.index li a{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.index li a::after{content:"";order:2;flex:1;border-bottom:1px dotted #9AA5A1;transform:translateY(-4px);min-width:12px}
+.index .cnt{order:3;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.index li a:hover .nm{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.index .nm{order:1;font-weight:500}
+.index-foot{margin-top:28px}
+.link{font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.link:hover{color:var(--accent-text)}
+
+/* Цена и бонус */
+.deal{padding:0 0 24px}
+.deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.deal-col{padding:40px;border-radius:10px}
+.deal-price{background:var(--accent);color:var(--ink)}
+.deal-price p{color:#3A1708}
+.deal-bonus{background:var(--slate);color:#fff}
+.deal-bonus p{color:#C9D5DA}
+.deal h2{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.015em;max-width:20ch}
+.deal p{margin:12px 0 24px;max-width:46ch}
+
+/* Калькулятор */
+.calc-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:start}
+.calc-box{background:#E1E5E1;border:1px solid #C5CDC9;border-radius:10px;padding:28px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;height:48px;padding:0 12px;border:1.5px solid #AEB8B4;border-radius:6px;background:#fff;font:500 17px var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
+.field input:focus{border-color:var(--ink);outline:3px solid rgba(232,83,29,.35);outline-offset:0}
+.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.result div{padding:16px 16px 0 0}
+.result div+div{padding-left:16px;border-left:1px solid var(--line)}
+.result strong{display:block;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.result span{font-size:14px;color:var(--muted)}
+.calc-note{margin-top:20px;font-size:14px;color:var(--muted)}
+.calc-note a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+
+/* Бренды */
+.brands{padding:8px 0 72px}
+.brand-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
+.brand-row a{display:flex;align-items:center;justify-content:center;height:84px;padding:18px 24px;border:1.5px solid #B4BEBA;border-radius:8px;background:transparent;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+.brand-row a:hover,.brand-row a:focus-visible{background:var(--white);border-color:var(--ink);box-shadow:0 3px 0 var(--ink);transform:translateY(-2px)}
+.brand-row a:active{transform:translateY(0);box-shadow:none}
+.brand-row img{max-height:34px;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1) contrast(.9);opacity:.78;transition:opacity .15s,filter .15s}
+.brand-row a:hover img{filter:none;opacity:1}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}
+.faq-grid .side{position:sticky;top:96px;align-self:start}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:18px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--accent-text);flex-shrink:0;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 22px 0;color:var(--muted);max-width:62ch}
+
+/* Финал */
+.final{background:var(--slate);color:#fff;padding:64px 0}
+.final-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.final h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:18ch}
+.final p{color:#C9D5DA;margin-top:12px;max-width:44ch}
+.final .hero-cta{margin-top:0;justify-content:flex-start}
+.partner{margin-top:24px;font-size:15px;color:#C9D5DA}
+.partner a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+footer{background:var(--ink);color:#AEBDC4;font-size:14px;padding:48px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:36px}
+footer h4{font-size:15px;font-weight:600;color:#fff;margin-bottom:12px}
+footer ul{list-style:none}
+footer li{margin:7px 0}
+footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.cities{columns:2;column-gap:20px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:6px;font-size:13px;color:#8A9AA2}
+
+/* ───── Адаптив ───── */
+@media (max-width:1020px){
+  .nav{display:none}
+  .hero-top,.section-drawing,.calc-grid,.faq-grid,.final-grid{grid-template-columns:1fr;gap:32px}
+  .faq-grid .side{position:static}
+  .index{grid-template-columns:1fr 1fr;gap:36px}
+  .brand-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero h1{max-width:18ch}
+}
+@media (max-width:640px){
+  .notice .wrap{font-size:13px}
+  .head-right .msg{display:none}
+  .hero{padding:36px 0 44px}
+  section{padding:52px 0}
+  .index{grid-template-columns:1fr}
+  .deal-grid{grid-template-columns:1fr}
+  .deal-col{padding:28px 22px}
+  .fields{grid-template-columns:1fr 1fr}
+  .result{grid-template-columns:1fr}
+  .result div,.result div+div{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .calc-box{padding:20px}
+  .brand-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:1fr}
+  .btn{width:100%}
+  .hero-cta{width:100%}
+  summary{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lyr{animation:none}
+  *{transition:none!important}
+}
+</style>
+<style>
+[hidden]{display:none!important}
+/* шапка: поиск и корзина */
+.search input{width:200px;height:38px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;padding:0 12px;font:inherit;font-size:14px}
+.search input::placeholder{color:#9DB0B9}
+.search input:focus{background:rgba(255,255,255,.14);outline-offset:2px}
+.cart{position:relative;display:flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:6px;color:#fff}
+.cart:hover{background:rgba(255,255,255,.09)}
+.cart-n{position:absolute;top:1px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--ink);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* заголовок внутренней страницы */
+.page-head{padding:36px 0 8px}
+.crumbs{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{text-decoration:underline;text-underline-offset:3px}
+.crumbs a:hover{color:var(--ink)}
+.page-head h1{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin-top:18px}
+.filter{margin-top:24px;max-width:420px}
+.filter input{width:100%;height:48px;padding:0 14px;border:1.5px solid #AEB8B4;border-radius:6px;background:#fff;font:500 16px var(--font);color:var(--ink)}
+.filter input:focus{border-color:var(--ink)}
+.cat-page{padding:32px 0 80px}
+.index-lg li a{display:block;padding:13px 0}
+.index-lg li a::after{display:none}
+.index-lg .nm{display:block;font-size:17px}
+.index-lg .sub{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.empty{margin-top:32px;color:var(--muted)}
+
+/* карточка товара */
+.prod{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;margin:28px 0 80px;align-items:start}
+.prod-fig{background:#E1E5E1;border:1px solid #C5CDC9;border-radius:10px;padding:32px}
+.prod-fig svg{display:block;width:100%;height:auto}
+.fig-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.prod h1{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.sku{color:var(--muted);font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.price{font-size:46px;font-weight:800;letter-spacing:-.025em;margin-top:18px;line-height:1;font-variant-numeric:tabular-nums}
+.loyalty{margin-top:16px;background:var(--slate);color:#fff;border-radius:8px;padding:16px 18px}
+.loyalty strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.loyalty span{font-size:14px;color:#C9D5DA}
+.prod-note{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:56ch}
+.prod-note a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.qty-label{display:block;font-size:14px;color:var(--muted);margin-top:24px;margin-bottom:6px}
+.qty-row{display:flex;align-items:center;gap:16px}
+.stepper{display:inline-flex;border:1.5px solid #AEB8B4;border-radius:6px;background:#fff;overflow:hidden}
+.stepper button{width:48px;height:48px;border:0;background:transparent;font:500 22px var(--font);cursor:pointer;color:var(--ink)}
+.stepper button:hover{background:#E1E5E1}
+.stepper input{width:64px;height:48px;border:0;text-align:center;font:600 17px var(--font);color:var(--ink);-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qty-total{font-weight:600;font-size:20px;color:var(--accent-text);font-variant-numeric:tabular-nums}
+.buy{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:18px}
+.buy .btn{min-height:56px;font-size:17px}
+.btn-outline{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.hours{margin-top:16px;padding:12px 14px;border-left:4px solid var(--accent);background:#E1E5E1;border-radius:0 6px 6px 0;font-size:15px}
+.deliv{margin-top:16px;font-size:15px;color:var(--muted)}
+.ask{margin-top:28px}
+.ask h2{font-size:15px;font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{padding:9px 14px;border:1.5px solid #B4BEBA;border-radius:999px;font-size:14.5px;font-weight:500;transition:border-color .15s,background .15s}
+.chips a:hover{border-color:var(--ink);background:var(--white)}
+.perks{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+
+/* плавающие элементы */
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:background .15s}
+.chat-fab:hover{background:#FF6A33}
+.promo{position:fixed;right:20px;bottom:90px;z-index:40;width:min(340px,calc(100vw - 40px));background:var(--slate);color:#fff;border-radius:10px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1)}
+.promo h3{font-size:18px;font-weight:800;padding-right:28px;letter-spacing:-.01em}
+.promo p{font-size:14.5px;color:#C9D5DA;margin:6px 0 14px}
+.promo .go{font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.promo-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:#C9D5DA;font-size:24px;line-height:1;cursor:pointer}
+.promo-x:hover{background:rgba(255,255,255,.1);color:#fff}
+.dots{display:flex;gap:6px;margin-top:14px}
+.dots button{width:28px;height:20px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
+.dots button::after{content:"";position:absolute;left:0;right:0;top:7px;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+.dots button[aria-current="true"]::after{background:var(--accent)}
+.promo-tab{position:fixed;right:0;bottom:200px;z-index:39;writing-mode:vertical-rl;background:var(--slate);color:#fff;border:0;padding:14px 9px;border-radius:8px 0 0 8px;font:600 14px var(--font);cursor:pointer}
+.promo-tab:hover{background:var(--slate-2)}
+.pv{position:fixed;left:12px;bottom:12px;z-index:50;background:rgba(18,23,26,.94);color:#C9D5DA;border-radius:8px;padding:5px 6px;font-size:12.5px;display:flex;gap:2px;align-items:center}
+.pv span{padding:0 6px;color:#8A9AA2}
+.pv a{padding:5px 9px;border-radius:5px}
+.pv a.on{background:#fff;color:var(--ink)}
+.nav a{white-space:nowrap}
+@media (max-width:1380px){.search{display:none}}
+@media (max-width:1020px){.prod{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){
+  .buy{grid-template-columns:1fr}
+  .price{font-size:38px}
+  .prod-fig{padding:16px}
+  .promo{right:12px;left:12px;width:auto;bottom:84px}
+  .chat-fab{right:12px;bottom:12px}
+  .promo-tab{bottom:96px}
+  .pv{bottom:auto;top:auto;left:8px;bottom:8px;opacity:.9}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">
+  <div class="wrap">
+    <span>Менеджеры сейчас заняты, дозвониться может быть сложно. Оформите заказ на сайте или напишите в чат: отвечаем по очереди.</span>
+    <a href="https://t.me/platforma_roof">Написать в чат</a>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="PLATFORMA, на главную">PLAT<i>FORMA</i></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#/catalog">Каталог</a>
+      <a href="https://platforma-msk.ru/fasad/fasad-doma">Фасад дома</a>
+      <a href="https://platforma-msk.ru/fasad/sajding">Сайдинг</a>
+      <a href="https://platforma-msk.ru/catalog/group/krovlya">Кровля</a>
+      <a href="https://platforma-msk.ru/catalog/brand">Бренды</a>
+      <a href="https://platforma-msk.ru/delivery">Доставка</a>
+      <a href="https://platforma-msk.ru/deshevle-konkurentov">Дешевле</a>
+    </nav>
+    <div class="head-right">
+      <form class="search" action="https://platforma-msk.ru/search" role="search"><input name="q" type="search" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу"></form>
+      <a class="msg" href="https://t.me/platforma_roof">Telegram</a>
+      <a class="tel num" href="tel:+79332033005">+7 (933) 203-30-05</a>
+      <a class="cart" href="https://platforma-msk.ru/cart" aria-label="Корзина">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-n" id="cart-n" hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="pg-home">
+<!-- ═════ Первый экран: кровельный пирог как навигация ═════ -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Кровля, фасад и утепление с доставкой по Подмосковью</h1>
+      <div>
+        <p class="hero-lead"><span class="num">5&nbsp;866</span> товаров в наличии. Привезём на объект или в пункт выдачи Яндекс Маркета за 1–2 рабочих дня. Цены ниже, чем у конкурентов.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#/catalog">Открыть каталог</a>
+          <a class="btn btn-ghost" href="#calc">Рассчитать кровлю</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-drawing">
+      <svg class="drawing" id="drawing" viewBox="10 70 660 300" role="img" aria-label="Разрез кровельного пирога: покрытие, обрешётка, вентиляционный зазор, мембрана, утеплитель и пароизоляция. Список слоёв справа ведёт в разделы каталога.">
+        <defs>
+          <pattern id="tiles" width="30" height="20" patternUnits="userSpaceOnUse"><path d="M0 0v20" stroke="#0C1114" stroke-width="1" opacity=".5"/><path d="M0 10h30" stroke="#0C1114" stroke-width="1" opacity=".25"/></pattern>
+          <pattern id="wool" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 7h14" stroke="#8C7A3A" stroke-width="1.2"/></pattern>
+        </defs>
+        <g transform="rotate(-11 340 210)">
+          <!-- 1 покрытие -->
+          <g class="lyr" data-k="cover" style="--i:5">
+            <rect class="stroke" x="60" y="130" width="540" height="20" fill="#6B7C86"/>
+            <rect x="60" y="130" width="540" height="20" fill="url(#tiles)"/>
+            <g class="badge"><line class="leader" x1="600" y1="140" x2="620" y2="140"/><circle cx="632" cy="140" r="12"/><text x="632" y="140" transform="rotate(11 632 140)">1</text></g>
+          </g>
+          <!-- 2 обрешётка -->
+          <g class="lyr" data-k="crate" style="--i:4">
+            <g class="stroke-g" fill="var(--wood)">
+              <rect class="stroke" x="72" y="150" width="34" height="14"/><rect class="stroke" x="132" y="150" width="34" height="14"/><rect class="stroke" x="192" y="150" width="34" height="14"/><rect class="stroke" x="252" y="150" width="34" height="14"/><rect class="stroke" x="312" y="150" width="34" height="14"/><rect class="stroke" x="372" y="150" width="34" height="14"/><rect class="stroke" x="432" y="150" width="34" height="14"/><rect class="stroke" x="492" y="150" width="34" height="14"/><rect class="stroke" x="552" y="150" width="34" height="14"/>
+            </g>
+            <g class="badge"><line class="leader" x1="600" y1="157" x2="620" y2="157"/><circle cx="632" cy="164" r="12"/><text x="632" y="164" transform="rotate(11 632 164)">2</text></g>
+          </g>
+          <!-- 3 вентзазор -->
+          <g class="lyr" data-k="vent" style="--i:3">
+            <rect class="stroke" x="60" y="164" width="540" height="18" fill="none" stroke-dasharray="5 4"/>
+            <rect x="96" y="164" width="14" height="18" fill="var(--wood)"/><rect x="226" y="164" width="14" height="18" fill="var(--wood)"/><rect x="356" y="164" width="14" height="18" fill="var(--wood)"/><rect x="486" y="164" width="14" height="18" fill="var(--wood)"/>
+            <path d="M120 173h86m-8-5 8 5-8 5M250 173h86m-8-5 8 5-8 5M380 173h86m-8-5 8 5-8 5" fill="none" stroke="var(--steel)" stroke-width="1.5"/>
+            <g class="badge"><line class="leader" x1="600" y1="173" x2="620" y2="173"/><circle cx="632" cy="188" r="12"/><text x="632" y="188" transform="rotate(11 632 188)">3</text></g>
+          </g>
+          <!-- 4 мембрана -->
+          <g class="lyr" data-k="memb" style="--i:2">
+            <rect class="stroke" x="60" y="182" width="540" height="5" fill="var(--membrane)"/>
+            <g class="badge"><line class="leader" x1="600" y1="184" x2="620" y2="184"/><circle cx="632" cy="212" r="12"/><text x="632" y="212" transform="rotate(11 632 212)">4</text></g>
+          </g>
+          <!-- 5 утеплитель -->
+          <g class="lyr" data-k="ins" style="--i:1">
+            <rect class="stroke" x="60" y="187" width="540" height="64" fill="var(--wool)"/>
+            <rect x="60" y="187" width="540" height="64" fill="url(#wool)"/>
+            <rect class="stroke" x="100" y="187" width="24" height="64" fill="var(--wood)"/><rect class="stroke" x="230" y="187" width="24" height="64" fill="var(--wood)"/><rect class="stroke" x="360" y="187" width="24" height="64" fill="var(--wood)"/><rect class="stroke" x="490" y="187" width="24" height="64" fill="var(--wood)"/>
+            <g class="badge"><line class="leader" x1="600" y1="219" x2="620" y2="236"/><circle cx="632" cy="236" r="12"/><text x="632" y="236" transform="rotate(11 632 236)">5</text></g>
+          </g>
+          <!-- 6 пароизоляция -->
+          <g class="lyr" data-k="vapor" style="--i:0">
+            <rect class="stroke" x="60" y="251" width="540" height="5" fill="var(--vapor)"/>
+            <rect x="60" y="256" width="540" height="12" fill="#D8D2C4" opacity=".85"/>
+            <g class="badge"><line class="leader" x1="600" y1="254" x2="620" y2="260"/><circle cx="632" cy="260" r="12"/><text x="632" y="260" transform="rotate(11 632 260)">6</text></g>
+          </g>
+          <!-- по краям -->
+          <g class="lyr" data-k="gutter" style="--i:6">
+            <path class="stroke" d="M34 236v10a24 24 0 0 0 48 0v-10" fill="none" stroke="var(--steel)" stroke-width="5"/>
+            <path d="M34 236v10a24 24 0 0 0 48 0v-10" fill="none" stroke="var(--steel)" stroke-width="5"/>
+          </g>
+          <g class="lyr" data-k="snow" style="--i:6">
+            <rect x="452" y="106" width="5" height="24" fill="var(--steel)"/><rect x="520" y="106" width="5" height="24" fill="var(--steel)"/><rect x="446" y="102" width="86" height="5" fill="var(--steel)"/>
+          </g>
+          <g class="lyr" data-k="win" style="--i:6">
+            <rect class="stroke" x="250" y="122" width="100" height="12" fill="#C7D6DD"/>
+            <path d="M262 128h76" stroke="#6B7C86" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="legend">
+        <h2>Из чего состоит кровля: слои сверху вниз</h2>
+        <ol>
+          <li><a href="https://platforma-msk.ru/catalog/group/krovlya" data-k="cover"><span class="n">1</span><span class="t">Покрытие</span><span class="go">Кровля <b>12</b></span><span class="d">Металлочерепица, гибкая черепица, профнастил</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/drevesno-plitnye-materialy" data-k="crate"><span class="n">2</span><span class="t">Обрешётка и основание</span><span class="go">Плитные материалы <b>5</b></span><span class="d">Под покрытие, особенно гибкую черепицу</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/ventilyatsiya-krovli" data-k="vent"><span class="n">3</span><span class="t">Вентиляционный зазор</span><span class="go">Вентиляция <b>4</b></span><span class="d">Выводит влагу из подкровельного пространства</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/izolyatsiya" data-k="memb"><span class="n">4</span><span class="t">Мембрана</span><span class="go">Изоляция <b>9</b></span><span class="d">Защищает стропила и утеплитель от конденсата</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/izolyatsiya" data-k="ins"><span class="n">5</span><span class="t">Утеплитель</span><span class="go">Изоляция <b>9</b></span><span class="d">Минвата или PIR-плиты между стропилами</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/izolyatsiya" data-k="vapor"><span class="n">6</span><span class="t">Пароизоляция</span><span class="go">Изоляция <b>9</b></span><span class="d">Не пускает тёплый влажный воздух в утеплитель</span></a></li>
+        </ol>
+        <h2 class="gap">На кровле и по краям</h2>
+        <ul>
+          <li><a href="https://platforma-msk.ru/catalog/group/vodostoki" data-k="gutter"><span class="t">Водосток</span><span class="go">Водостоки <b>4</b></span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/snegozaderzhateli" data-k="snow"><span class="t">Снегозадержатели</span><span class="go">Снегозадержатели <b>9</b></span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/mansardnye-okna" data-k="win"><span class="t">Мансардные окна</span><span class="go">Окна <b>11</b></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="wrap">
+    <span><b class="num">5&nbsp;866</b> товаров в наличии</span>
+    <span>Доставка по МО: <b>1–2 рабочих дня</b></span>
+    <span>Оценка клиентов <b class="num">4,9</b></span>
+    <span><b class="num">2&nbsp;000+</b> выполненных заказов</span>
+    <span>На рынке МО <b>5 лет</b></span>
+  </div>
+</div>
+
+<!-- ═════ Каталог ═════ -->
+<section id="catalog">
+  <div class="wrap">
+    <h2 class="title">Каталог по задачам</h2>
+    <p class="lede">Все 21 группа товаров: выберите, что строите, и переходите сразу в нужный раздел.</p>
+    <div class="index">
+      <div>
+        <h3>Крыша</h3>
+        <ul>
+          <li><a href="https://platforma-msk.ru/catalog/group/krovlya"><span class="nm">Кровля</span><span class="cnt">12</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/krovli"><span class="nm">Комплектация кровли</span><span class="cnt">3</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/ventilyatsiya-krovli"><span class="nm">Вентиляция кровли</span><span class="cnt">4</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/snegozaderzhateli"><span class="nm">Снегозадержатели</span><span class="cnt">9</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/bezopasnost-krovli"><span class="nm">Элементы безопасности</span><span class="cnt">4</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/mansardnye-okna"><span class="nm">Мансардные окна</span><span class="cnt">11</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/cherdachnye-lestnitsy"><span class="nm">Чердачные лестницы</span><span class="cnt">9</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/vodostoki"><span class="nm">Водостоки</span><span class="cnt">4</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/dymohody"><span class="nm">Дымоходы</span><span class="cnt">5</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Стены и фасад</h3>
+        <ul>
+          <li><a href="https://platforma-msk.ru/catalog/group/sayding"><span class="nm">Сайдинг</span><span class="cnt">11</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/fasadnye-materialy"><span class="nm">Фасады</span><span class="cnt">7</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/izolyatsiya"><span class="nm">Изоляция</span><span class="cnt">9</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/drevesno-plitnye-materialy"><span class="nm">Древесно-плитные материалы</span><span class="cnt">5</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/suhie-smesi"><span class="nm">Сухие смеси</span><span class="cnt">4</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/himiya"><span class="nm">Строительная химия</span><span class="cnt">8</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/krepezh"><span class="nm">Крепёж</span><span class="cnt">2</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Участок</h3>
+        <ul>
+          <li><a href="https://platforma-msk.ru/catalog/group/terrasnaya-doska-dpk"><span class="nm">Террасная доска ДПК</span><span class="cnt">4</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/zabory"><span class="nm">Заборы и ограждения</span><span class="cnt">8</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/drenazh"><span class="nm">Дренажные системы</span><span class="cnt">5</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/blagoustroystvo"><span class="nm">Благоустройство участка</span><span class="cnt">6</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/floor"><span class="nm">Напольные покрытия</span><span class="cnt">2</span></a></li>
+          <li><a href="https://platforma-msk.ru/catalog/group/kozyrek-iz-polikarbonata"><span class="nm">Козырьки</span><span class="cnt">1</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="index-foot"><a class="link" href="#/catalog">Весь каталог</a></p>
+  </div>
+</section>
+
+<!-- ═════ Цена и бонус ═════ -->
+<div class="deal">
+  <div class="wrap">
+    <div class="deal-grid">
+      <div class="deal-col deal-price">
+        <h2>Нашли дешевле у другого поставщика?</h2>
+        <p>Пришлите скриншот или прайс конкурента с ценой на нужный материал. Посчитаем и предложим цену ниже, без обязательств.</p>
+        <a class="btn btn-dark" href="https://platforma-msk.ru/deshevle-konkurentov">Прислать цену</a>
+      </div>
+      <div class="deal-col deal-bonus">
+        <h2>Бонус за заказ на сайте</h2>
+        <p>Оформите заказ через корзину, и баллы начислятся автоматически на карту «Соседи» сверх обычного кэшбэка. Списать их можно у менеджера при следующей покупке.</p>
+        <a class="btn btn-primary" href="https://platforma-msk.ru/loyalty-card">Получить карту</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════ Калькулятор ═════ -->
+<section id="calc">
+  <div class="wrap calc-grid">
+    <div>
+      <h2 class="title">Сколько материала нужно на крышу</h2>
+      <p class="lede">Введите размеры скатов, и мы прикинем площадь, рулоны подкладочного ковра и саморезы.</p>
+    </div>
+    <div class="calc-box">
+      <form class="fields" id="calc-form" onsubmit="return false">
+        <div class="field"><label for="c-len">Длина ската, м</label><input id="c-len" type="number" inputmode="decimal" min="0" step="0.1" value="8"></div>
+        <div class="field"><label for="c-wid">Ширина ската, м</label><input id="c-wid" type="number" inputmode="decimal" min="0" step="0.1" value="6"></div>
+        <div class="field"><label for="c-cnt">Число скатов</label><input id="c-cnt" type="number" inputmode="numeric" min="1" step="1" value="2"></div>
+        <div class="field"><label for="c-res">Запас, %</label><input id="c-res" type="number" inputmode="numeric" min="0" step="1" value="10"></div>
+      </form>
+      <div class="result" aria-live="polite">
+        <div><strong id="r-area">—</strong><span>м² кровли с запасом</span></div>
+        <div><strong id="r-roll">—</strong><span>рулонов подкладочного ковра по 15 м²</span></div>
+        <div><strong id="r-screw">—</strong><span>упаковок саморезов по 250 шт.</span></div>
+      </div>
+      <p class="calc-note">Это ориентир: ковёр считаем с нахлёстом 12 %, саморезы по 7 штук на м². Точный расчёт с учётом ендов, свесов и раскладки <a href="https://t.me/platforma_roof">бесплатно сделает наш специалист</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Бренды ═════ -->
+<div class="brands">
+  <div class="wrap">
+    <h2 class="title">Бренды в каталоге</h2>
+    <div class="brand-row">
+      <a href="https://platforma-msk.ru/catalog/brand/tehnonikol" aria-label="Технониколь"><img src="https://platforma-msk.ru/logos/tehnonikol.svg" alt="Технониколь" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/grand-line" aria-label="Grand Line"><img src="https://platforma-msk.ru/logos/grand-line.png" alt="Grand Line" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/docke" aria-label="Docke"><img src="https://platforma-msk.ru/logos/docke.png" alt="Docke" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/fakro" aria-label="Fakro"><img src="https://platforma-msk.ru/logos/fakro.svg" alt="Fakro" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/metrotile" aria-label="Metrotile"><img src="https://platforma-msk.ru/logos/metrotile.png" alt="Metrotile" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/gerard" aria-label="Gerard"><img src="https://platforma-msk.ru/logos/gerard.png" alt="Gerard" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/ranilla" aria-label="Ranilla"><img src="https://platforma-msk.ru/logos/ranilla.png" alt="Ranilla" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/roofas" aria-label="Roofas"><img src="https://platforma-msk.ru/logos/roofas.svg" alt="Roofas" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/interprofil" aria-label="Interprofil"><img src="https://platforma-msk.ru/logos/interprofil.png" alt="Interprofil" loading="lazy"></a>
+      <a href="https://platforma-msk.ru/catalog/brand/stynergy" aria-label="Stynergy"><img src="https://platforma-msk.ru/logos/stynergy.svg" alt="Stynergy" loading="lazy"></a>
+    </div>
+    <p class="index-foot"><a class="link" href="https://platforma-msk.ru/catalog/brand">Все 120+ брендов</a></p>
+  </div>
+</div>
+
+<!-- ═════ Вопросы ═════ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="side">
+      <h2 class="title">Частые вопросы</h2>
+      <p class="lede">Не нашли ответ? Специалист ответит на любой вопрос по материалам и монтажу бесплатно.</p>
+      <p style="margin-top:20px"><a class="link" href="https://t.me/platforma_roof">Написать в Telegram</a></p>
+    </div>
+    <div>
+      <details><summary>Чем гибкая черепица отличается от металлочерепицы?</summary><p>Гибкая черепица тише при дожде и лучше ложится на сложные формы: башенки, многоскатные крыши. Металлочерепица дешевле на больших площадях, проще в монтаже и служит 50+ лет. Для простой двускатной крыши обычно выгоднее металлочерепица или профлист.</p></details>
+      <details><summary>Сколько рулонов подкладочного ковра нужно на 100 м² кровли?</summary><p>С нахлёстом 10–15 см нужно около 110–115 м² ковра. Рулон занимает 15 м², поэтому берите 8 рулонов. Для ендов и карнизных свесов добавьте ещё 10 % площади этих зон.</p></details>
+      <details><summary>Какой утеплитель лучше для кровли: минвата или PIR-плита?</summary><p>Для скатных кровель стандарт — минеральная вата: она дышит, не горит и стоит дешевле. PIR-плита в 2–3 раза тоньше при той же теплоизоляции, поэтому её берут для плоских кровель и там, где важна толщина пирога. Стоит PIR в 2–3 раза дороже.</p></details>
+      <details><summary>Доставляете ли вы в Раменское, Жуковский, Бронницы?</summary><p>Да, по всей Московской области, включая Коломну и Воскресенск. Срок — 1–2 рабочих дня. Привезём на объект или в пункт выдачи Яндекс Маркета, стоимость доставки уточните в чате на сайте.</p></details>
+      <details><summary>Нужна ли гидроизоляция под металлочерепицу?</summary><p>Да. Под металлочерепицу кладут супердиффузионную мембрану: она выводит конденсат и защищает стропила. Без неё стропила начинают гнить через 5–7 лет. Мембрану монтируют поверх стропил перед обрешёткой.</p></details>
+      <details><summary>Какие способы оплаты есть?</summary><p>Картой на сайте, наличными и безналичным переводом для юридических лиц. Работаем с НДС и выставляем счета. Для крупных заказов возможна рассрочка, её условия уточняйте у менеджера.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Финал ═════ -->
+<div class="final">
+  <div class="wrap final-grid">
+    <div>
+      <h2>Нужна помощь с выбором материала?</h2>
+      <p>Специалист подберёт решение под ваш проект и бюджет.</p>
+    </div>
+    <div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://t.me/platforma_mo">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="tel:+79332033005">Позвонить</a>
+      </div>
+      <p class="partner">Нужен навес, гараж или ворота под ключ? <a href="https://sk-craft.platforma-msk.ru">Наш партнёр «Сталь Крафт»</a> строит в Раменском округе.</p>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ═════════ Страница: каталог ═════════ -->
+<main id="pg-catalog" hidden>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="#/">Главная</a><span aria-hidden="true">/</span><span>Каталог</span></nav>
+      <h1>Каталог материалов</h1>
+      <p class="lede">133 категории и 5&nbsp;866 товаров. Выберите, что строите, или найдите раздел по названию.</p>
+      <div class="filter"><input id="cat-filter" type="search" placeholder="Найти раздел, например «сайдинг»" aria-label="Найти раздел каталога" autocomplete="off"></div>
+    </div>
+    <div class="cat-page">
+      <div class="index index-lg" id="cat-index">
+        <div>
+          <h3>Крыша</h3>
+          <ul>
+            <li><a href="https://platforma-msk.ru/catalog/group/krovlya"><span class="nm">Кровля</span><span class="sub">12 категорий · 1&nbsp;760 товаров</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/krovli"><span class="nm">Комплектация кровли</span><span class="sub">3 категории · 62 товара</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/ventilyatsiya-krovli"><span class="nm">Вентиляция кровли</span><span class="sub">4 категории · 152 товара</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/snegozaderzhateli"><span class="nm">Снегозадержатели</span><span class="sub">9 категорий</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/bezopasnost-krovli"><span class="nm">Элементы безопасности</span><span class="sub">4 категории</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/mansardnye-okna"><span class="nm">Мансардные окна</span><span class="sub">11 категорий</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/cherdachnye-lestnitsy"><span class="nm">Чердачные лестницы</span><span class="sub">9 категорий · 177 товаров</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/vodostoki"><span class="nm">Водостоки</span><span class="sub">4 категории · 381 товар</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/dymohody"><span class="nm">Дымоходы</span><span class="sub">5 категорий</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Стены и фасад</h3>
+          <ul>
+            <li><a href="https://platforma-msk.ru/catalog/group/sayding"><span class="nm">Сайдинг</span><span class="sub">11 категорий · 1&nbsp;104 товара</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/fasadnye-materialy"><span class="nm">Фасады</span><span class="sub">7 категорий · 634 товара</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/izolyatsiya"><span class="nm">Изоляция</span><span class="sub">9 категорий · 396 товаров</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/drevesno-plitnye-materialy"><span class="nm">Древесно-плитные материалы</span><span class="sub">5 категорий</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/suhie-smesi"><span class="nm">Сухие смеси</span><span class="sub">4 категории</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/himiya"><span class="nm">Строительная химия</span><span class="sub">8 категорий</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/krepezh"><span class="nm">Крепёж</span><span class="sub">2 категории</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Участок</h3>
+          <ul>
+            <li><a href="https://platforma-msk.ru/catalog/group/terrasnaya-doska-dpk"><span class="nm">Террасная доска ДПК</span><span class="sub">4 категории · 50 товаров</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/zabory"><span class="nm">Заборы и ограждения</span><span class="sub">8 категорий</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/drenazh"><span class="nm">Дренажные системы</span><span class="sub">5 категорий · 134 товара</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/blagoustroystvo"><span class="nm">Благоустройство участка</span><span class="sub">6 категорий</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/floor"><span class="nm">Напольные покрытия</span><span class="sub">2 категории</span></a></li>
+            <li><a href="https://platforma-msk.ru/catalog/group/kozyrek-iz-polikarbonata"><span class="nm">Козырьки</span><span class="sub">1 категория</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="empty" id="cat-empty" hidden>Такого раздела нет. Попробуйте другое слово или <a class="link" href="https://t.me/platforma_roof">напишите в чат</a>.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ═════════ Страница: карточка товара ═════════ -->
+<main id="pg-product" hidden>
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:0">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="#/">Главная</a><span aria-hidden="true">/</span><a href="#/catalog">Каталог</a><span aria-hidden="true">/</span><a href="https://platforma-msk.ru/catalog/group/fasadnye-materialy">Фасады</a><span aria-hidden="true">/</span><a href="https://platforma-msk.ru/catalog/brand/docke">Docke</a></nav>
+    </div>
+    <div class="prod">
+      <div>
+        <div class="prod-fig">
+          <svg viewBox="0 0 600 360" role="img" aria-label="Фасадная панель под тёмно-серый кирпич">
+            <defs><clipPath id="panel-clip"><rect x="30" y="20" width="540" height="320" rx="4"/></clipPath></defs>
+            <rect x="30" y="20" width="540" height="320" rx="4" fill="#1C252C"/>
+            <g id="bricks" clip-path="url(#panel-clip)"></g>
+          </svg>
+        </div>
+        <p class="fig-note">В превью вместо фотографии схематичное изображение. На сайте остаётся реальное фото товара.</p>
+      </div>
+      <div>
+        <h1>Фасадные панели Docke Berg Тёмно-серый</h1>
+        <p class="sku">Арт. 944BB95C5D42636</p>
+        <p class="price num">762&nbsp;₽</p>
+        <div class="loyalty">
+          <strong>15&nbsp;000 баллов + кэшбэк 0,5&nbsp;%</strong>
+          <span>по карте лояльности PLATFORMA</span>
+        </div>
+        <p class="prod-note">Цены и наличие носят информационный характер и не являются публичной офертой. Цены на рынке меняются, актуальную стоимость и остатки уточняйте у менеджера. <a href="https://platforma-msk.ru/ceny-i-nalichie">Подробнее</a></p>
+
+        <label class="qty-label" for="qty">Количество</label>
+        <div class="qty-row">
+          <div class="stepper">
+            <button type="button" id="qty-minus" aria-label="Меньше">−</button>
+            <input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1">
+            <button type="button" id="qty-plus" aria-label="Больше">+</button>
+          </div>
+          <span class="qty-total" id="qty-total" aria-live="polite">= 762&nbsp;₽</span>
+        </div>
+        <div class="buy">
+          <button class="btn btn-primary" type="button" id="add-cart">В корзину</button>
+          <a class="btn btn-outline" href="https://t.me/platforma_roof">Перезвоните мне</a>
+        </div>
+        <p class="hours" id="hours" hidden></p>
+        <p class="deliv">Быстрая доставка на объект или в пункт выдачи заказов Яндекс Маркета.</p>
+
+        <div class="ask">
+          <h2>Есть вопрос по товару?</h2>
+          <div class="chips">
+            <a href="https://t.me/platforma_roof">Как использовать?</a>
+            <a href="https://t.me/platforma_roof">Сколько нужно?</a>
+            <a href="https://t.me/platforma_roof">Когда привезёте?</a>
+            <a href="https://t.me/platforma_roof">Другой вопрос</a>
+          </div>
+        </div>
+        <ul class="perks"><li>Доставка по МО</li><li>Официальная гарантия</li><li>Кэшбэк 0,5&nbsp;%</li></ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>PLATFORMA</h4>
+        <p>Кровельные и строительные материалы с доставкой по Московской области.</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a class="num" href="tel:+79332033005">+7 (933) 203-30-05</a></li>
+          <li><a href="https://max.ru/u/f9LHodD0cOK9IfaKYXM9k15AxRkqhMwAvHhHa_9ZUuF_2_W_bI-4XCad84E">MAX, только сообщения</a></li>
+          <li><a href="mailto:info@platforma-msk.ru">info@platforma-msk.ru</a></li>
+          <li>Пн–Пт 9:00–18:00, Сб 9:00–14:00</li>
+          <li><a href="https://yandex.ru/maps/?text=Новохаритоново+кровельные+материалы+PLATFORMA">Показать на карте</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Сервис</h4>
+        <ul>
+          <li><a href="https://platforma-msk.ru/delivery">Доставка и оплата</a></li>
+          <li><a href="https://platforma-msk.ru/loyalty-card">Карта лояльности</a></li>
+          <li><a href="https://platforma-msk.ru/blog">Блог</a></li>
+          <li><a href="https://platforma-msk.ru/about">О компании</a></li>
+          <li><a href="https://platforma-msk.ru/ceny-i-nalichie">Условия и цены</a></li>
+          <li><a href="https://platforma-msk.ru/privacy">Политика данных</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Доставка по городам</h4>
+        <ul class="cities">
+          <li><a href="https://platforma-msk.ru/dostavka/ramenskoe">Раменское</a></li>
+          <li><a href="https://platforma-msk.ru/dostavka/zhukovskiy">Жуковский</a></li>
+          <li><a href="https://platforma-msk.ru/dostavka/bronnitsy">Бронницы</a></li>
+          <li><a href="https://platforma-msk.ru/dostavka/voskresensk">Воскресенск</a></li>
+          <li><a href="https://platforma-msk.ru/dostavka/kolomna">Коломна</a></li>
+          <li><a href="https://platforma-msk.ru/dostavka/lyubertsy">Люберцы</a></li>
+          <li><a href="https://platforma-msk.ru/dostavka/domodedovo">Домодедово</a></li>
+          <li><a href="https://platforma-msk.ru/dostavka/moskva">Москва</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Цены и наличие носят информационный характер и не являются публичной офертой. Актуальную стоимость и остатки уточняйте у менеджера.</span>
+      <span>© 2026 PLATFORMA. Сысоев Евгений Германович, самозанятый (плательщик НПД), ИНН 272099783263. Московская область, Раменский округ.</span>
+      <span>Сайт разработан: <a href="https://ads.msk.ru">Novation (ads.msk.ru)</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Слой чертежа ↔ строка списка: подсветка в обе стороны
+  var svg=document.getElementById('drawing');
+  var links=document.querySelectorAll('.legend a[data-k]');
+  function set(k,on){
+    var layer=svg.querySelector('.lyr[data-k="'+k+'"]');
+    if(layer) layer.classList.toggle('on',on);
+    document.querySelectorAll('.legend a[data-k="'+k+'"]').forEach(function(a){a.classList.toggle('on',on)});
+    var any=svg.querySelector('.lyr.on');
+    svg.classList.toggle('has-on',!!any);
+  }
+  // Слои 3 пункта «Изоляция» делят ссылку, подсвечиваем только свой слой
+  links.forEach(function(a){
+    var k=a.getAttribute('data-k');
+    ['mouseenter','focus'].forEach(function(e){a.addEventListener(e,function(){set(k,true)})});
+    ['mouseleave','blur'].forEach(function(e){a.addEventListener(e,function(){set(k,false)})});
+  });
+  svg.querySelectorAll('.lyr').forEach(function(l){
+    var k=l.getAttribute('data-k');
+    l.style.cursor='pointer';
+    l.addEventListener('mouseenter',function(){set(k,true)});
+    l.addEventListener('mouseleave',function(){set(k,false)});
+    l.addEventListener('click',function(){
+      var a=document.querySelector('.legend a[data-k="'+k+'"]');
+      if(a) window.location.href=a.href;
+    });
+  });
+
+  // Калькулятор
+  var f=function(id){return parseFloat(document.getElementById(id).value.replace(',','.'))||0};
+  var fmt=function(n){return n.toLocaleString('ru-RU')};
+  function calc(){
+    var area=f('c-len')*f('c-wid')*Math.max(1,f('c-cnt'))*(1+f('c-res')/100);
+    document.getElementById('r-area').textContent=fmt(Math.round(area*10)/10);
+    document.getElementById('r-roll').textContent=fmt(Math.ceil(area*1.12/15));
+    document.getElementById('r-screw').textContent=fmt(Math.ceil(area*7/250));
+  }
+  document.getElementById('calc-form').addEventListener('input',calc);
+  calc();
+})();
+</script>
+<!-- Плавающие элементы: чат и акции -->
+<a class="chat-fab" href="https://t.me/platforma_roof" aria-label="Написать в чат">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg>
+</a>
+<aside class="promo" id="promo" role="complementary" aria-label="Предложения магазина" hidden>
+  <button class="promo-x" id="promo-x" type="button" aria-label="Закрыть">×</button>
+  <h3 id="promo-h"></h3>
+  <p id="promo-p"></p>
+  <a class="go" id="promo-a" href="#"></a>
+  <div class="dots" id="promo-dots"></div>
+</aside>
+<button class="promo-tab" id="promo-tab" type="button" hidden>Акции</button>
+
+<!-- Только для превью: переключатель страниц, в боевой сайт не переносится -->
+<nav class="pv" aria-label="Страницы превью"><span>Превью</span><a href="#/" data-p="home">Главная</a><a href="#/catalog" data-p="catalog">Каталог</a><a href="#/product" data-p="product">Карточка</a></nav>
+
+<script>
+(function(){
+  // ── страницы
+  var pages={home:'pg-home',catalog:'pg-catalog',product:'pg-product'};
+  var titles={home:'PLATFORMA — кровля и фасад с доставкой по МО',catalog:'Каталог материалов — PLATFORMA',product:'Фасадные панели Docke Berg Тёмно-серый — PLATFORMA'};
+  function route(){
+    var h=location.hash;
+    var k=h==='#/catalog'?'catalog':h==='#/product'?'product':'home';
+    Object.keys(pages).forEach(function(n){document.getElementById(pages[n]).hidden=(n!==k)});
+    document.querySelectorAll('.pv a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-p')===k)});
+    document.title=titles[k];
+    if(!h||h.indexOf('#/')===0) window.scrollTo(0,0);
+    // На карточке товара окно не перекрывает кнопку покупки: остаётся только вкладка «Акции»
+    if(window.__promo) window.__promo(k==='product');
+  }
+  window.addEventListener('hashchange',route);
+  route();
+
+  // ── фильтр разделов каталога
+  var fi=document.getElementById('cat-filter');
+  fi.addEventListener('input',function(){
+    var q=fi.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('#cat-index > div').forEach(function(col){
+      var c=0;
+      col.querySelectorAll('li').forEach(function(li){
+        var ok=!q||li.querySelector('.nm').textContent.toLowerCase().indexOf(q)>-1;
+        li.hidden=!ok; if(ok)c++;
+      });
+      col.hidden=(c===0); shown+=c;
+    });
+    document.getElementById('cat-empty').hidden=shown>0;
+  });
+
+  // ── схематичное изображение панели (только для превью)
+  var g=document.getElementById('bricks'),s='';
+  for(var r=0;r<7;r++){
+    var y=24+r*46,off=(r%2)*54;
+    for(var c=-1;c<6;c++){
+      var x=32+off+c*108;
+      s+='<rect x="'+x+'" y="'+y+'" width="102" height="40" rx="2" fill="#303C46"/><rect x="'+x+'" y="'+y+'" width="102" height="5" fill="#3E4C58"/>';
+    }
+  }
+  g.innerHTML=s;
+
+  // ── количество и итог
+  var price=762,qty=document.getElementById('qty'),tot=document.getElementById('qty-total');
+  function q(){var v=Math.max(1,parseInt(qty.value,10)||1);return v}
+  function upd(){tot.textContent='= '+(price*q()).toLocaleString('ru-RU')+' ₽'}
+  document.getElementById('qty-minus').addEventListener('click',function(){qty.value=Math.max(1,q()-1);upd()});
+  document.getElementById('qty-plus').addEventListener('click',function(){qty.value=q()+1;upd()});
+  qty.addEventListener('input',upd);
+  var inCart=0,btn=document.getElementById('add-cart'),badge=document.getElementById('cart-n'),t;
+  btn.addEventListener('click',function(){
+    inCart+=q(); badge.textContent=inCart; badge.hidden=false;
+    btn.textContent='Добавлено'; clearTimeout(t);
+    t=setTimeout(function(){btn.textContent='В корзину'},1600);
+  });
+
+  // ── нерабочее время (Пн–Пт 9–18, Сб 9–14, по Москве)
+  try{
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};
+    parts.forEach(function(p){o[p.type]=p.value});
+    var wd=o.weekday,h=(+o.hour)+(+o.minute)/60;
+    var work=['Mon','Tue','Wed','Thu','Fri'].indexOf(wd)>-1;
+    var open=(work&&h>=9&&h<18)||(wd==='Sat'&&h>=9&&h<14);
+    if(!open){
+      var when='завтра с 09:00';
+      if((work||wd==='Sat')&&h<9) when='сегодня с 09:00';
+      else if(wd==='Fri'&&h>=18) when='в субботу с 09:00';
+      else if((wd==='Sat'&&h>=14)||wd==='Sun') when='в понедельник с 09:00';
+      var el=document.getElementById('hours');
+      el.innerHTML='Сейчас нерабочее время. Заказ обработаем <b>'+when+'</b>.';
+      el.hidden=false;
+    }
+  }catch(e){}
+
+  // ── окно с предложениями
+  var slides=[
+    {h:'Быстрая доставка',p:'На объект или в пункт выдачи заказов Яндекс Маркета.',a:'Условия доставки',u:'https://platforma-msk.ru/delivery'},
+    {h:'Нашли дешевле?',p:'Пришлите цену конкурента, и мы предложим ниже.',a:'Прислать цену',u:'https://platforma-msk.ru/deshevle-konkurentov'}
+  ],cur=0;
+  var box=document.getElementById('promo'),tab=document.getElementById('promo-tab'),dots=document.getElementById('promo-dots');
+  function draw(){
+    var s=slides[cur];
+    document.getElementById('promo-h').textContent=s.h;
+    document.getElementById('promo-p').textContent=s.p;
+    var a=document.getElementById('promo-a');a.textContent=s.a;a.href=s.u;
+    dots.innerHTML='';
+    slides.forEach(function(_,i){
+      var b=document.createElement('button');b.type='button';
+      b.setAttribute('aria-label','Предложение '+(i+1));
+      if(i===cur)b.setAttribute('aria-current','true');
+      b.addEventListener('click',function(){cur=i;draw()});
+      dots.appendChild(b);
+    });
+  }
+  var onProduct=false;
+  function openPromo(){box.hidden=false;tab.hidden=true;draw()}
+  function collapse(){box.hidden=true;tab.hidden=false}
+  function closePromo(){collapse();try{sessionStorage.setItem('promo-closed','1')}catch(e){}}
+  document.getElementById('promo-x').addEventListener('click',closePromo);
+  tab.addEventListener('click',openPromo);
+  window.__promo=function(isProduct){onProduct=isProduct;if(isProduct&&!box.hidden)collapse()};
+  var was=false;try{was=sessionStorage.getItem('promo-closed')==='1'}catch(e){}
+  if(was||onProduct||location.hash==='#/product'){tab.hidden=false;onProduct=location.hash==='#/product'}
+  else{setTimeout(function(){if(!onProduct)openPromo();else tab.hidden=false},2500)}
+  route();
+})();
+</script>
+</body>
+</html>
