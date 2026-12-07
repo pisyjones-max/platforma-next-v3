@@ -69,7 +69,6 @@ export function DeliveryCountdown() {
   if (state.open) {
     return (
       <div className="delivery-countdown delivery-countdown-open">
-        <span className="delivery-countdown-icon">🕒</span>
         <span>
           Оформите до <b>{state.cutoffLabel}</b> — менеджер обработает заказ сегодня
           {' '}(осталось {formatMs(state.msLeft)})
@@ -80,7 +79,6 @@ export function DeliveryCountdown() {
 
   return (
     <div className="delivery-countdown delivery-countdown-closed">
-      <span className="delivery-countdown-icon">🕒</span>
       <span>
         Сейчас нерабочее время — заказ обработаем{' '}
         <b>{state.nextLabel ?? 'в ближайший рабочий день'}</b>

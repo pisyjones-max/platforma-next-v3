@@ -20,12 +20,11 @@ export function CardPriceBlock({ regularPrice }: Props) {
 
       <div className="prod-cardprice-row">
         <div className="prod-cardprice-pill">
-          <span className="prod-cardprice-icon">💳</span>
-          <span className="prod-cardprice-val">
+          <strong className="prod-cardprice-val">
             {CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов + кэшбэк {(CASHBACK_RATE * 100).toFixed(1)}%
-          </span>
+          </strong>
+          <span className="prod-cardprice-label">по карте лояльности PLATFORMA</span>
         </div>
-        <span className="prod-cardprice-label">по карте лояльности PLATFORMA</span>
       </div>
 
       {!verified && (

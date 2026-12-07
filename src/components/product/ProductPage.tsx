@@ -283,11 +283,13 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
           <div className="prod-section">
             <div className="vlabel">Количество</div>
             <div className="qrow" style={{ marginTop: 8 }}>
-              <button className="qbtn" onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
-              <span className="qval">{qty}</span>
-              <button className="qbtn" onClick={() => setQty(q => q + 1)}>+</button>
+              <div className="stepper">
+                <button className="qbtn" onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Уменьшить количество">−</button>
+                <span className="qval">{qty}</span>
+                <button className="qbtn" onClick={() => setQty(q => q + 1)} aria-label="Увеличить количество">+</button>
+              </div>
               {v.price > 0 && (
-                <span style={{ marginLeft: 12, fontSize: 15.5, fontWeight: 700, color: 'var(--accent)' }}>
+                <span style={{ marginLeft: 12, fontSize: 17, fontWeight: 800, color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>
                   = {fmt(fp * qty)} ₽
                 </span>
               )}

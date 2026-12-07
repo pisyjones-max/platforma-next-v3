@@ -11,10 +11,10 @@ export function AskKevPresets({ productTitle }: Props) {
   const { openChat } = useUI()
 
   const presets = [
-    { icon: '📐', auto: true, label: 'Как использовать?', text: `Подскажите, как правильно использовать «${productTitle}»?` },
-    { icon: '🧮', auto: true, label: 'Сколько нужно?', text: `Помогите рассчитать, сколько «${productTitle}» мне понадобится?` },
-    { icon: '🚚', auto: true, label: 'Когда привезёте?', text: `Уточните, пожалуйста, сроки доставки «${productTitle}» в мой город.` },
-    { icon: '💬', auto: false, label: 'Другой вопрос', text: `Вопрос по товару «${productTitle}»: ` },
+    { auto: true, label: 'Как использовать?', text: `Подскажите, как правильно использовать «${productTitle}»?` },
+    { auto: true, label: 'Сколько нужно?', text: `Помогите рассчитать, сколько «${productTitle}» мне понадобится?` },
+    { auto: true, label: 'Когда привезёте?', text: `Уточните, пожалуйста, сроки доставки «${productTitle}» в мой город.` },
+    { auto: false, label: 'Другой вопрос', text: `Вопрос по товару «${productTitle}»: ` },
   ]
 
   return (
@@ -28,7 +28,7 @@ export function AskKevPresets({ productTitle }: Props) {
             className="ask-kev-chip"
             onClick={() => openChat(p.text, p.auto)}
           >
-            <span>{p.icon}</span> {p.label}
+            {p.label}
           </button>
         ))}
       </div>
