@@ -39,7 +39,7 @@ export default function PriceNoticePage() {
         <strong>Напишите нам в онлайн-чат или оставьте заявку</strong> — менеджер даст актуальную цену и
         честный ответ по остаткам на складах партнёров.
         <div style={{ marginTop: 12 }}>
-          <Link href="/catalog" style={{ color: 'var(--accent)', fontWeight: 600 }}>Перейти в каталог →</Link>
+          <Link href="/catalog" style={{ color: 'var(--accent-text)', fontWeight: 600 }}>Перейти в каталог →</Link>
         </div>
       </div>
 

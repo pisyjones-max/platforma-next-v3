@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { CardIssueForm } from '@/components/loyalty/CardIssueForm'
 import { CARD_WELCOME_BONUS, DESIGN_PROJECT_PRICE } from '@/lib/constants'
 import { CASHBACK_TIERS, POINTS_EXPIRY_DAYS, REFERRAL_BONUS_POINTS } from '@/lib/loyaltyFeatures'
+import { Mark } from '@/components/ui/Icons'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/loyalty-card' },
@@ -12,22 +13,18 @@ export const metadata: Metadata = {
 
 const BENEFITS = [
   {
-    icon: '🎁',
     title: `${CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов на карту`,
     text: 'Начисляются автоматически сразу при оформлении карты — независимо от суммы и истории покупок.',
   },
   {
-    icon: '💰',
     title: `Кэшбэк растёт до ${(CASHBACK_TIERS[CASHBACK_TIERS.length - 1] * 100).toFixed(1)}%`,
     text: `${(CASHBACK_TIERS[0] * 100).toFixed(1)}% с первой покупки, дальше выше с каждым следующим заказом — списывается на следующую покупку материалов.`,
   },
   {
-    icon: '🏗️',
     title: `Бонус за дизайн-проект — до ${DESIGN_PROJECT_PRICE} ₽`,
     text: 'Если вы уже оставляли заявку на бесплатный дизайн-проект дома, стоимость услуги автоматически зачислится на карту при оформлении.',
   },
   {
-    icon: '⚡',
     title: 'Оформление за 10 секунд',
     text: 'Имя и телефон — без визита в офис и без пластиковой карты на руках, всё привязано к номеру телефона.',
   },
@@ -68,7 +65,7 @@ export default function LoyaltyCardPage() {
             background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '18px 16px',
           }}>
-            <div style={{ fontSize: 24, marginBottom: 8 }}>{b.icon}</div>
+            <div style={{ marginBottom: 8 }}><Mark size={12} /></div>
             <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 6 }}>{b.title}</div>
             <div style={{ fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.5 }}>{b.text}</div>
           </div>
@@ -87,32 +84,26 @@ export default function LoyaltyCardPage() {
             padding: '20px 18px', display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <ConditionRow
-              icon="📝"
               title="Заполняете имя и телефон"
               text="Форма справа — оформление занимает меньше минуты, приходить в офис не нужно."
             />
             <ConditionRow
-              icon="🔗"
               title="Карта привязывается к номеру телефона"
               text="Никакого пластика — на кассе или при оформлении заказа на сайте достаточно назвать телефон."
             />
             <ConditionRow
-              icon="🎁"
               title={`${CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов начисляются сразу`}
               text="Баллы появляются на карте в момент оформления — использовать их можно на усмотрение менеджера при следующих заказах."
             />
             <ConditionRow
-              icon="🏗️"
               title="Бонус за дизайн-проект подтягивается автоматически"
               text={`Если по этому номеру раньше была заявка на бесплатный дизайн-проект дома, ${DESIGN_PROJECT_PRICE} ₽ сразу же появятся на карте бонусом.`}
             />
             <ConditionRow
-              icon="📞"
               title="Списание баллов — через менеджера"
               text={`Баллами не получится расплатиться автоматически на сайте: сумму списания на конкретный заказ определяет менеджер, в зависимости от категории товара и условий поставки.`}
             />
             <ConditionRow
-              icon="🤝"
               title={`+${REFERRAL_BONUS_POINTS.toLocaleString('ru-RU')} баллов за приглашённого соседа`}
               text="После оформления карты вы получите свою ссылку — по ней сосед оформит карту, а вы оба получите бонусные баллы."
             />
@@ -155,10 +146,10 @@ export default function LoyaltyCardPage() {
   )
 }
 
-function ConditionRow({ icon, title, text }: { icon: string; title: string; text: string }) {
+function ConditionRow({ title, text }: { title: string; text: string }) {
   return (
     <div style={{ display: 'flex', gap: 12 }}>
-      <div style={{ fontSize: 20, flexShrink: 0 }}>{icon}</div>
+      <div style={{ flexShrink: 0, paddingTop: 6 }}><Mark size={10} /></div>
       <div>
         <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 3 }}>{title}</div>
         <div style={{ fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.5 }}>{text}</div>

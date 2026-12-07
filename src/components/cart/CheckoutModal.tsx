@@ -7,6 +7,7 @@ import { CASHBACK_RATE } from '@/lib/constants'
 import type { CheckoutForm, DeliveryMethod } from '@/types/cart'
 import { ymGoal, ymEcommerce } from '@/lib/metrika'
 import { PriceNotice } from '@/components/ui/PriceNotice'
+import { CheckIcon } from '@/components/ui/Icons'
 
 const EMPTY: CheckoutForm = {
   name: '', phone: '', email: '', address: '', pvzAddress: '',
@@ -85,7 +86,7 @@ export function CheckoutModal() {
 
           {done ? (
             <div className="co-success" style={{ padding: '40px 24px' }}>
-              <div className="tick">✅</div>
+              <div className="tick"><CheckIcon size={44} /></div>
               <h3>Заказ принят!</h3>
               <p>Менеджер свяжется с вами в течение 15 минут.<br />Спасибо, что выбрали PLATFORMA!</p>
               <button className="co-submit" style={{ marginTop: 24 }} onClick={handleClose}>Закрыть</button>
@@ -115,7 +116,6 @@ export function CheckoutModal() {
                   {(['pvz', 'courier', 'pickup'] as DeliveryMethod[]).map(m => (
                     <div key={m} onClick={() => set({ deliveryMethod: m })}
                       className={`sub-method ${form.deliveryMethod === m ? 'active' : ''}`}>
-                      <div className="sm-icon">{m === 'pvz' ? '📦' : m === 'courier' ? '🚚' : '🏬'}</div>
                       {m === 'pvz' ? 'Пункт выдачи Яндекс Маркета' : m === 'courier' ? 'Доставка курьером' : 'Самовывоз'}
                     </div>
                   ))}
@@ -176,7 +176,7 @@ export function CheckoutModal() {
                 {loading ? 'Отправка...' : 'Отправить заказ'}
               </button>
               {submitError && (
-                <p style={{ color: 'var(--accent)', fontSize: 13, textAlign: 'center', marginTop: 8 }}>
+                <p style={{ color: 'var(--error)', fontSize: 13, textAlign: 'center', marginTop: 8 }}>
                   Не получилось отправить заказ. Проверьте интернет и попробуйте ещё раз —
                   или напишите нам в чат.
                 </p>

@@ -12,7 +12,7 @@ export function RelatedBlogArticles({ href }: { href: string }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {articles.map(a => (
-          <Link key={a.slug} href={`/blog/${a.slug}`} style={{ fontSize: 14.5, color: 'var(--accent)', textDecoration: 'none' }}>
+          <Link key={a.slug} href={`/blog/${a.slug}`} style={{ fontSize: 14.5, color: 'var(--accent-text)', textDecoration: 'none' }}>
             {a.title} →
           </Link>
         ))}

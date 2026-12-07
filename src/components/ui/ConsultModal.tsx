@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useUI } from '@/context/UIContext'
 import { isPlausiblePhone } from '@/lib/phone'
 import { ymGoal } from '@/lib/metrika'
+import { CheckIcon } from '@/components/ui/Icons'
 
 function formatPhone(raw: string): string {
   let v = raw.replace(/\D/g, '')
@@ -82,7 +83,7 @@ export function ConsultModal() {
 
           {sent ? (
             <div className="co-success" style={{ padding: '40px 24px' }}>
-              <div className="tick">✅</div>
+              <div className="tick"><CheckIcon size={44} /></div>
               <h3>Заявка принята!</h3>
               <p>Специалист приедет в указанное время.<br />Замер и консультация — <strong>бесплатно</strong>!</p>
               <button className="co-submit" style={{ marginTop: 24 }} onClick={closeConsult}>Отлично!</button>

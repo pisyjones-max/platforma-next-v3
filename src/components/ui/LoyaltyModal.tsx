@@ -4,6 +4,7 @@ import { useUI } from '@/context/UIContext'
 import { useCard } from '@/context/CardContext'
 import { formatPhone, isPlausiblePhone } from '@/lib/phone'
 import { ymGoal } from '@/lib/metrika'
+import { Mark } from '@/components/ui/Icons'
 
 export function LoyaltyModal() {
   const { loyaltyOpen, closeLoyalty } = useUI()
@@ -80,7 +81,7 @@ export function LoyaltyModal() {
                   <div className="lc-logo">PLAT<em>FORMA</em></div>
                   <div className="lc-type">Карта лояльности</div>
                 </div>
-                <div className="lc-chip">💳</div>
+                <div className="lc-chip" aria-hidden="true" />
               </div>
               <div className="lc-number">•••• •••• •••• ????</div>
               <div className="lc-bottom">
@@ -109,16 +110,16 @@ export function LoyaltyModal() {
               <div className="lc-section-title">Что вы получаете</div>
               <div className="lc-perks">
                 {[
-                  { icon: '🎁', title: '15 000 баллов', text: 'Сразу при оформлении карты' },
-                  { icon: '💰', title: 'Кэшбэк 0.5%', text: 'С каждой покупки на карту' },
-                  { icon: '🔧', title: 'Выезд замерщика', text: 'Бесплатно для держателей карты' },
-                  { icon: '🚀', title: 'Приоритет', text: 'Первыми узнаёте об акциях' },
+                  { title: '15 000 баллов', text: 'Сразу при оформлении карты' },
+                  { title: 'Кэшбэк 0.5%', text: 'С каждой покупки на карту' },
+                  { title: 'Выезд замерщика', text: 'Бесплатно для держателей карты' },
+                  { title: 'Приоритет', text: 'Первыми узнаёте об акциях' },
                 ].map((p, i) => (
                   <div key={i} style={{
                     background: 'var(--surface2)', borderRadius: 10, padding: '12px 14px',
                     border: '1px solid var(--border)',
                   }}>
-                    <div style={{ fontSize: 22, marginBottom: 6 }}>{p.icon}</div>
+                    <div style={{ marginBottom: 6 }}><Mark size={12} /></div>
                     <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 3 }}>{p.title}</div>
                     <div style={{ fontSize: 12, color: 'var(--muted)' }}>{p.text}</div>
                   </div>
@@ -129,14 +130,14 @@ export function LoyaltyModal() {
             {/* Форма */}
             {sent ? (
               <div style={{ textAlign: 'center', padding: '24px 0' }}>
-
+                <div style={{ marginBottom: 12 }}><CheckIcon size={44} /></div>
                 <div style={{ fontFamily: 'var(--fh)', fontSize: 16, fontWeight: 700, marginBottom: 8 }}>
                   Заявка принята!
                 </div>
                 <div style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6 }}>
                   Менеджер свяжется с вами и оформит карту.<br />
                   Бонус {referralBonus ? `${(15000 + referralBonus).toLocaleString('ru-RU')}` : '15 000'} баллов будет начислен сразу!
-                  {referralBonus ? <><br /><span style={{ color: 'var(--accent)' }}>+{referralBonus.toLocaleString('ru-RU')} за приглашение от соседа</span></> : null}
+                  {referralBonus ? <><br /><span style={{ color: 'var(--accent-text)' }}>+{referralBonus.toLocaleString('ru-RU')} за приглашение от соседа</span></> : null}
                 </div>
                 <button className="co-submit" style={{ marginTop: 20 }} onClick={closeLoyalty}>Отлично!</button>
               </div>

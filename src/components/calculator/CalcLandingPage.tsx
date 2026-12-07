@@ -46,7 +46,7 @@ export function CalcLandingPage({ data }: { data: CalcLanding }) {
         padding: '14px 16px', fontSize: 13.5, marginBottom: 48, textAlign: 'center',
       }}>
         Готовы выбрать материал по расчёту? Смотрите{' '}
-        <Link href={`/catalog/group/${data.groupSlug}`} style={{ color: 'var(--accent)', fontWeight: 700 }}>
+        <Link href={`/catalog/group/${data.groupSlug}`} style={{ color: 'var(--accent-text)', fontWeight: 700 }}>
           {data.groupTitle} в наличии
         </Link>
       </div>

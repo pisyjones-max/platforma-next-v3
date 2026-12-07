@@ -175,8 +175,8 @@ export default async function CityDeliveryPage({ params }: { params: Promise<{ c
       </div>
 
       <p style={{ marginTop: 32, fontSize: 14, color: 'var(--muted)' }}>
-        Смотрите также: <Link href="/delivery" style={{ color: 'var(--accent)' }}>все зоны доставки</Link> и полный{' '}
-        <Link href="/catalog/group/krovlya" style={{ color: 'var(--accent)' }}>каталог кровельных материалов</Link>.
+        Смотрите также: <Link href="/delivery" style={{ color: 'var(--accent-text)' }}>все зоны доставки</Link> и полный{' '}
+        <Link href="/catalog/group/krovlya" style={{ color: 'var(--accent-text)' }}>каталог кровельных материалов</Link>.
       </p>
     </div>
   )

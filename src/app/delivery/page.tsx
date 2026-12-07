@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Mark } from '@/components/ui/Icons'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/delivery' },
@@ -19,7 +20,6 @@ export default function DeliveryPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20, marginBottom: 48 }}>
         {[
           {
-            icon: '🚚',
             title: 'Доставка по МО',
             lines: [
               'От 1 до 3 рабочих дней',
@@ -28,7 +28,6 @@ export default function DeliveryPage() {
             ],
           },
           {
-            icon: '📍',
             title: 'Адрес',
             lines: [
               'Склад: с. Новохаритоново, д. 220, лит. 1Б, Раменский округ',
@@ -36,7 +35,6 @@ export default function DeliveryPage() {
             ],
           },
           {
-            icon: '💳',
             title: 'Оплата',
             lines: [
               'Наличные при получении',
@@ -45,7 +43,6 @@ export default function DeliveryPage() {
             ],
           },
           {
-            icon: '📦',
             title: 'Любой пункт выдачи',
             lines: [
               'Яндекс Маркет, Ozon, Avito и другие — куда вам удобно',
@@ -58,7 +55,7 @@ export default function DeliveryPage() {
             border: '1px solid var(--border)',
             borderRadius: 10, padding: '28px 24px',
           }}>
-            <div style={{ fontSize: 36, marginBottom: 14 }}>{card.icon}</div>
+            <div style={{ marginBottom: 14 }}><Mark size={12} /></div>
             <div style={{ fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 17, marginBottom: 12 }}>{card.title}</div>
             {card.lines.map((l, j) => (
               <div key={j} style={{ fontSize: 15, color: 'var(--muted)', marginBottom: 6 }}>— {l}</div>

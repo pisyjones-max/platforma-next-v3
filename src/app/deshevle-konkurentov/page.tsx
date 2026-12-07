@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { PriceMatchForm } from '@/components/pricematch/PriceMatchForm'
+import { Mark } from '@/components/ui/Icons'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/deshevle-konkurentov' },
@@ -10,22 +11,18 @@ export const metadata: Metadata = {
 
 const STEPS = [
   {
-    icon: '📋',
     title: 'Присылаете цену конкурента',
     text: 'Название товара, цена и, если есть, скриншот прайса или ссылка на страницу товара.',
   },
   {
-    icon: '🔎',
     title: 'Мы сверяем товар',
     text: 'Проверяем, что это тот же материал, того же производителя и в том же объёме.',
   },
   {
-    icon: '💰',
     title: 'Предлагаем цену ниже',
     text: 'Если это тот же материал и объём — предлагаем цену ниже, где это возможно.',
   },
   {
-    icon: '🛒',
     title: 'Оформляете заказ',
     text: 'Если предложение устроило — оформляем заказ и доставку на обычных условиях.',
   },
@@ -66,7 +63,7 @@ export default function PriceMatchPage() {
             background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '18px 16px',
           }}>
-            <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
+            <div style={{ marginBottom: 8 }}><Mark size={12} /></div>
             <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 6 }}>
               {i + 1}. {s.title}
             </div>
@@ -87,22 +84,18 @@ export default function PriceMatchPage() {
             padding: '20px 18px', display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <ConditionRow
-              icon="🧾"
               title="Тот же товар, тот же объём"
               text="Сравниваем один и тот же материал, того же производителя и в том же количестве — иначе сравнение некорректно."
             />
             <ConditionRow
-              icon="💰"
               title="Скидка не гарантирована заранее"
               text="Зависит от объёма заказа, товара и текущих цен поставщиков — иногда предложить ниже не получается."
             />
             <ConditionRow
-              icon="📄"
               title="Актуальная цена"
               text="Нужен действующий прайс или коммерческое предложение конкурента — не старше пары недель."
             />
             <ConditionRow
-              icon="📞"
               title="Вопросы — на связи"
               text={'Напишите нам в онлайн-чат или в Telegram.'}
             />
@@ -137,10 +130,10 @@ export default function PriceMatchPage() {
   )
 }
 
-function ConditionRow({ icon, title, text }: { icon: string; title: string; text: string }) {
+function ConditionRow({ title, text }: { title: string; text: string }) {
   return (
     <div style={{ display: 'flex', gap: 12 }}>
-      <div style={{ fontSize: 20, flexShrink: 0 }}>{icon}</div>
+      <div style={{ flexShrink: 0, paddingTop: 6 }}><Mark size={10} /></div>
       <div>
         <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 3 }}>{title}</div>
         <div style={{ fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.5 }}>{text}</div>

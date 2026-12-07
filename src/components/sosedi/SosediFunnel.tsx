@@ -188,7 +188,7 @@ export function SosediFunnel() {
           </div>
 
           <div id="form">
-            <div style={{ background: '#fff', borderRadius: 10, padding: '22px', color: 'var(--text)' }}>
+            <div style={{ background: 'var(--panel)', borderRadius: 10, padding: '22px', color: 'var(--text)' }}>
               <CardIssueForm
                 ctaLabel={`Забрать ${CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов`}
                 intent={intent}

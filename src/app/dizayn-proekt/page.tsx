@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { BeforeAfterSlider } from '@/components/design/BeforeAfterSlider'
 import { DesignRequestForm } from '@/components/design/DesignRequestForm'
 import { DESIGN_PROJECT_PRICE } from '@/lib/constants'
+import { Mark } from '@/components/ui/Icons'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/dizayn-proekt' },
@@ -18,22 +19,18 @@ const EXAMPLES = [
 
 const STEPS = [
   {
-    icon: '📸',
     title: 'Присылаете фото дома',
     text: 'Через форму ниже или в Telegram — 1–3 фото фасада с разных ракурсов достаточно.',
   },
   {
-    icon: '🎨',
     title: 'Выбираете материал',
     text: 'Сайдинг, металлочерепица, фасадные панели — или спросите у нас, что подойдёт лучше.',
   },
   {
-    icon: '🖼️',
     title: 'Получаете визуализацию',
     text: 'Дизайнер подготовит рендер вашего дома с новым материалом — обычно в течение 1–2 дней.',
   },
   {
-    icon: '🛒',
     title: 'Заказываете материал',
     text: 'Если проект понравился — оформляете карту лояльности, и стоимость проекта уходит бонусом на покупку.',
   },
@@ -84,7 +81,7 @@ export default function DesignProjectPage() {
             background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '18px 16px',
           }}>
-            <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
+            <div style={{ marginBottom: 8 }}><Mark size={12} /></div>
             <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 6 }}>
               {i + 1}. {s.title}
             </div>
@@ -105,22 +102,18 @@ export default function DesignProjectPage() {
             padding: '20px 18px', display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <ConditionRow
-              icon="💰"
               title={`Стоимость услуги — ${DESIGN_PROJECT_PRICE} ₽`}
               text="Это реальная цена дизайн-проекта. Вы не платите её из своего кармана."
             />
             <ConditionRow
-              icon="💳"
               title="Бесплатно при карте лояльности PLATFORMA"
               text={`Оформляете карту — и ${DESIGN_PROJECT_PRICE} ₽ зачисляются на неё бонусом. Списывается при покупке материалов по проекту.`}
             />
             <ConditionRow
-              icon="🕐"
               title="Без спешки"
               text="Решать, покупать материалы или нет, можно уже после того, как увидите готовый проект."
             />
             <ConditionRow
-              icon="📞"
               title="Вопросы — на связи"
               text={'Напишите нам в онлайн-чат или в Telegram.'}
             />
@@ -155,10 +148,10 @@ export default function DesignProjectPage() {
   )
 }
 
-function ConditionRow({ icon, title, text }: { icon: string; title: string; text: string }) {
+function ConditionRow({ title, text }: { title: string; text: string }) {
   return (
     <div style={{ display: 'flex', gap: 12 }}>
-      <div style={{ fontSize: 20, flexShrink: 0 }}>{icon}</div>
+      <div style={{ flexShrink: 0, paddingTop: 6 }}><Mark size={10} /></div>
       <div>
         <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 3 }}>{title}</div>
         <div style={{ fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.5 }}>{text}</div>

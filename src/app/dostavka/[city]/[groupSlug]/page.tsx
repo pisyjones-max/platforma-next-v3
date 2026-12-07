@@ -184,9 +184,9 @@ export default async function DistrictCommercePage({ params }: { params: Promise
       </div>
 
       <p style={{ marginTop: 32, fontSize: 14, color: 'var(--muted)' }}>
-        Смотрите также: <Link href={`/dostavka/${city.slug}`} style={{ color: 'var(--accent)' }}>доставка в {city.nameGenitive}</Link>,{' '}
-        полный <Link href={`/catalog/group/${groupSlug}`} style={{ color: 'var(--accent)' }}>каталог {group.name.toLowerCase()}</Link> и{' '}
-        <Link href="/delivery" style={{ color: 'var(--accent)' }}>все зоны доставки</Link>.
+        Смотрите также: <Link href={`/dostavka/${city.slug}`} style={{ color: 'var(--accent-text)' }}>доставка в {city.nameGenitive}</Link>,{' '}
+        полный <Link href={`/catalog/group/${groupSlug}`} style={{ color: 'var(--accent-text)' }}>каталог {group.name.toLowerCase()}</Link> и{' '}
+        <Link href="/delivery" style={{ color: 'var(--accent-text)' }}>все зоны доставки</Link>.
       </p>
     </div>
   )

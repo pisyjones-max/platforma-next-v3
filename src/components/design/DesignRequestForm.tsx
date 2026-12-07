@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react'
 import { formatPhone } from '@/lib/phone'
 import { DESIGN_PROJECT_PRICE } from '@/lib/constants'
+import { CheckIcon } from '@/components/ui/Icons'
 
 const MATERIALS = ['Сайдинг', 'Металлочерепица', 'Фасадные панели', 'Другое / не знаю']
 const MAX_PHOTOS = 5
@@ -61,7 +62,7 @@ export function DesignRequestForm() {
         background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10,
         padding: '28px 24px', textAlign: 'center',
       }}>
-        <div style={{ fontSize: 32, marginBottom: 10 }}>✅</div>
+        <div style={{ marginBottom: 10 }}><CheckIcon size={36} /></div>
         <div style={{ fontFamily: 'var(--fh)', fontSize: 17, fontWeight: 800, marginBottom: 6 }}>
           Заявка отправлена
         </div>
@@ -167,7 +168,7 @@ export function DesignRequestForm() {
         />
       </div>
 
-      {error && <div style={{ color: 'var(--accent)', fontSize: 13.5 }}>{error}</div>}
+      {error && <div style={{ color: 'var(--error)', fontSize: 13.5 }}>{error}</div>}
 
       <button
         type="button"

@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { formatPhone, normalizePhone } from '@/lib/phone'
+import { CheckIcon } from '@/components/ui/Icons'
 
 export function CardIssueForm({
   ctaLabel = 'Оформить карту бесплатно',
@@ -59,7 +60,7 @@ export function CardIssueForm({
         background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10,
         padding: '28px 24px', textAlign: 'center',
       }}>
-        <div style={{ fontSize: 32, marginBottom: 10 }}>✅</div>
+        <div style={{ marginBottom: 10 }}><CheckIcon size={36} /></div>
         <div style={{ fontFamily: 'var(--fh)', fontSize: 17, fontWeight: 800, marginBottom: 6 }}>
           Карта оформлена
         </div>
@@ -158,7 +159,7 @@ export function CardIssueForm({
         style={inputStyle}
       />
 
-      {error && <div style={{ color: 'var(--accent)', fontSize: 13.5 }}>{error}</div>}
+      {error && <div style={{ color: 'var(--error)', fontSize: 13.5 }}>{error}</div>}
 
       <button
         type="button"

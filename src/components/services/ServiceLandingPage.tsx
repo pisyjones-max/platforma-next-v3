@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ServiceConfig } from '@/lib/services'
 import { ServiceRequestForm } from '@/components/services/ServiceRequestForm'
+import { Mark } from '@/components/ui/Icons'
 
 export function ServiceLandingPage({ service }: { service: ServiceConfig }) {
 
@@ -43,7 +44,7 @@ export function ServiceLandingPage({ service }: { service: ServiceConfig }) {
             background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '18px 16px',
           }}>
-            <div style={{ fontSize: 26, marginBottom: 8 }}>{step.icon}</div>
+            <div style={{ marginBottom: 8 }}><Mark size={12} /></div>
             <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 4 }}>{step.title}</div>
             <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{step.text}</div>
           </div>
