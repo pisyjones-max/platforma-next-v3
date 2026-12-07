@@ -23,7 +23,7 @@ export function AddedToCartToast({ show, productTitle, onClose, onGoToCart }: Pr
     <div style={{
       position: 'fixed', bottom: 90, left: '50%', transform: 'translateX(-50%)',
       zIndex: 9000, background: 'var(--dark)', color: '#fff',
-      borderRadius: 16, padding: '14px 20px',
+      borderRadius: 10, padding: '14px 20px',
       boxShadow: '0 12px 40px rgba(0,0,0,.35)',
       display: 'flex', flexDirection: 'column', gap: 10,
       minWidth: 280, maxWidth: 340,

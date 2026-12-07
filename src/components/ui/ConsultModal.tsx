@@ -71,12 +71,12 @@ export function ConsultModal() {
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
       }}>
         <div style={{
-          background: 'var(--surface)', borderRadius: 20, width: '100%', maxWidth: 520,
+          background: 'var(--surface)', borderRadius: 6, width: '100%', maxWidth: 520,
           maxHeight: '90vh', overflowY: 'auto',
           boxShadow: '0 32px 80px rgba(0,0,0,.2)',
         }}>
           <div className="co-header">
-            <span>🔧 Вызов специалиста на объект</span>
+            <span>Вызов специалиста на объект</span>
             <button onClick={closeConsult}>✕</button>
           </div>
 
@@ -91,10 +91,10 @@ export function ConsultModal() {
             <div className="coform">
               {/* Преимущества */}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {['🎯 Точный расчёт материалов', '🆓 Бесплатно', '⚡ Приедем за 1–2 дня'].map((t, i) => (
+                {['Точный расчёт материалов', '🆓 Бесплатно', 'Приедем за 1–2 дня'].map((t, i) => (
                   <div key={i} style={{
                     fontSize: 12, fontWeight: 600, background: 'var(--dark)', color: '#fff',
-                    padding: '4px 10px', borderRadius: 20,
+                    padding: '4px 10px', borderRadius: 6,
                   }}>{t}</div>
                 ))}
               </div>
@@ -159,7 +159,7 @@ export function ConsultModal() {
               </div>
 
               <button className="co-submit" onClick={handleSubmit} disabled={loading}>
-                {loading ? 'Отправка...' : '📐 Записаться на замер'}
+                {loading ? 'Отправка...' : 'Записаться на замер'}
               </button>
               <p className="privacy-note" style={{ textAlign: 'center' }}>
                 Соглашаетесь с <a href="/privacy" target="_blank">политикой обработки данных</a>

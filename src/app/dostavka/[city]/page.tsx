@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
 const CARD_STYLE: React.CSSProperties = {
   background: 'var(--surface2)',
   border: '1px solid var(--border)',
-  borderRadius: 16,
+  borderRadius: 10,
   padding: '24px',
 }
 
@@ -74,17 +74,17 @@ export default async function CityDeliveryPage({ params }: { params: Promise<{ c
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 40 }}>
         <div style={CARD_STYLE}>
-          <div style={{ fontSize: 28, marginBottom: 10 }}>🚚</div>
+
           <div style={{ fontFamily: 'var(--fh)', fontWeight: 700, marginBottom: 8 }}>Срок доставки</div>
           <div style={{ fontSize: 15, color: 'var(--muted)' }}>{city.distanceNote}</div>
         </div>
         <div style={CARD_STYLE}>
-          <div style={{ fontSize: 28, marginBottom: 10 }}>🗺️</div>
+
           <div style={{ fontFamily: 'var(--fh)', fontWeight: 700, marginBottom: 8 }}>Маршрут</div>
           <div style={{ fontSize: 15, color: 'var(--muted)' }}>Едем {city.route}</div>
         </div>
         <div style={CARD_STYLE}>
-          <div style={{ fontSize: 28, marginBottom: 10 }}>📍</div>
+
           <div style={{ fontFamily: 'var(--fh)', fontWeight: 700, marginBottom: 8 }}>Обслуживаем район</div>
           <div style={{ fontSize: 15, color: 'var(--muted)' }}>{city.landmarks.join(', ')}</div>
         </div>
@@ -160,7 +160,7 @@ export default async function CityDeliveryPage({ params }: { params: Promise<{ c
 
       <div style={{
         background: '#1B2329',
-        borderRadius: 16, padding: '32px', color: '#fff',
+        borderRadius: 10, padding: '32px', color: '#fff',
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 20,
       }}>
         <div>

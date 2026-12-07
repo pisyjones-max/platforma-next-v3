@@ -74,7 +74,7 @@ export function CartPanel() {
             <span className="ctval">{fmt(finalTotal)} ₽</span>
           </div>
           {cashback > 0 && (
-            <div className="ccashback">💳 +{fmt(cashback)} ₽ кэшбэк на карту PLATFORMA</div>
+            <div className="ccashback">+{fmt(cashback)} ₽ кэшбэк на карту PLATFORMA</div>
           )}
           <button className="chkbtn" onClick={openCheckout} disabled={items.length === 0}>
             Оформить заказ →

@@ -223,7 +223,7 @@ export function PromoBanner() {
               <span style={{
                 background: '#E8531D', color: '#12171A',
                 fontSize: 11, fontWeight: 800, letterSpacing: 1.2,
-                padding: '3px 10px', borderRadius: 20, textTransform: 'uppercase',
+                padding: '3px 10px', borderRadius: 6, textTransform: 'uppercase',
               }}>{banner.badge}</span>
             ) : <span />}
             <button type="button" aria-label="Закрыть" onClick={e => { e.stopPropagation(); dismiss() }} style={{

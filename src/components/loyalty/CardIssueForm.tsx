@@ -56,7 +56,7 @@ export function CardIssueForm({
   if (status === 'ok') {
     return (
       <div style={{
-        background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 16,
+        background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10,
         padding: '28px 24px', textAlign: 'center',
       }}>
         <div style={{ fontSize: 32, marginBottom: 10 }}>✅</div>
@@ -114,7 +114,7 @@ export function CardIssueForm({
                   fontWeight: 700, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap',
                 }}
               >
-                {copied ? '✓ Скопировано' : 'Копировать'}
+                {copied ? 'Скопировано' : 'Копировать'}
               </button>
             </div>
           </div>
@@ -135,7 +135,7 @@ export function CardIssueForm({
 
   return (
     <div style={{
-      background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16,
+      background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
       padding: '22px 20px', display: 'flex', flexDirection: 'column', gap: 12,
     }}>
       <input

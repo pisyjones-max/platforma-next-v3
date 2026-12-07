@@ -54,10 +54,10 @@ export function ProductCard({ id, title, price, img, sku, href, description, fea
   const inner = (
     <>
       <div className="pthumb">
-        {isHit && <div className="pcard-hit-tag">🔥 Хит спроса</div>}
+        {isHit && <div className="pcard-hit-tag">Хит спроса</div>}
         {img
           ? <img src={imgUrl(img)} alt={title} loading="lazy" />
-          : <div className="ph">📦</div>
+          : <div className="ph" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5m0 9v-9m9-4.5-9 4.5"/></svg></div>
         }
       </div>
       <div className="pinfo">
@@ -83,8 +83,8 @@ export function ProductCard({ id, title, price, img, sku, href, description, fea
             </div>
             <div className="pcard-cardprice">
               {verified
-                ? `💳 Кэшбэк + дополнительный бонус за заказ на сайте начислятся автоматически`
-                : `💳 Оформите карту — и получайте кэшбэк + дополнительный бонус за заказ на сайте`}
+                ? `Кэшбэк + дополнительный бонус за заказ на сайте начислятся автоматически`
+                : `Оформите карту — и получайте кэшбэк + дополнительный бонус за заказ на сайте`}
             </div>
           </>
         ) : (

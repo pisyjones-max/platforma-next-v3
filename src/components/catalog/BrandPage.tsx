@@ -86,7 +86,7 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
       {(seo.about || (stats && (stats.countries.length > 0 || stats.warrantyMin !== null || stats.hasLifetimeWarranty))) && (
         <div style={{
           marginTop: 20, padding: '22px 26px', background: 'var(--surface)',
-          border: '1px solid var(--border)', borderRadius: 16,
+          border: '1px solid var(--border)', borderRadius: 10,
         }}>
           <div style={{ fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 16, marginBottom: 10 }}>
             О бренде {brandName}
@@ -101,17 +101,17 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
               {stats.countries.length > 0 && (
                 <div style={{
                   fontSize: 12.5, fontWeight: 500, background: 'var(--surface2)',
-                  border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 20, color: 'var(--muted)',
+                  border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 6, color: 'var(--muted)',
                 }}>
-                  📍 Производство: {stats.countries.join(', ')}
+                  Производство: {stats.countries.join(', ')}
                 </div>
               )}
               {(stats.warrantyMin !== null || stats.hasLifetimeWarranty) && (
                 <div style={{
                   fontSize: 12.5, fontWeight: 500, background: 'var(--surface2)',
-                  border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 20, color: 'var(--muted)',
+                  border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 6, color: 'var(--muted)',
                 }}>
-                  ✅ Гарантия: {stats.warrantyMin !== null
+                  Гарантия: {stats.warrantyMin !== null
                     ? (stats.warrantyMin === stats.warrantyMax ? `${stats.warrantyMin} лет` : `${stats.warrantyMin}–${stats.warrantyMax} лет`)
                     : ''}
                   {stats.warrantyMin !== null && stats.hasLifetimeWarranty ? ', на часть коллекций — пожизненная' : ''}
@@ -121,9 +121,9 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
               {stats.colorWarrantyMin !== null && (
                 <div style={{
                   fontSize: 12.5, fontWeight: 500, background: 'var(--surface2)',
-                  border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 20, color: 'var(--muted)',
+                  border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 6, color: 'var(--muted)',
                 }}>
-                  🎨 Гарантия на цвет: {stats.colorWarrantyMin === stats.colorWarrantyMax ? `${stats.colorWarrantyMin} лет` : `${stats.colorWarrantyMin}–${stats.colorWarrantyMax} лет`}
+                  Гарантия на цвет: {stats.colorWarrantyMin === stats.colorWarrantyMax ? `${stats.colorWarrantyMin} лет` : `${stats.colorWarrantyMin}–${stats.colorWarrantyMax} лет`}
                 </div>
               )}
             </div>
@@ -134,7 +134,7 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
       <div className="fbar">
         <input
           className="fbar-search"
-          placeholder="🔍 Поиск..."
+          placeholder="Поиск..."
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
@@ -256,7 +256,7 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
                   style={{
                     background: 'var(--surface)',
                     border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
-                    borderRadius: 14,
+                    borderRadius: 10,
                     overflow: 'hidden',
                     transition: 'border-color .2s',
                   }}
@@ -293,11 +293,11 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
             })}
           </div>
           <div style={{
-            marginTop: 16, padding: '16px 20px', background: 'rgba(232,83,29,.08)',
-            border: '1px solid rgba(232,83,29,.25)', borderRadius: 14,
+            marginTop: 16, padding: '16px 20px', background: 'var(--panel)',
+            border: '1px solid #C5CDC9', borderLeft: '3px solid #E8531D', borderRadius: 10,
             display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap',
           }}>
-            <span style={{ fontSize: 26 }}>🛠️</span>
+
             <div style={{ flex: 1, minWidth: 200 }}>
               <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 3 }}>Гарантийный случай по {brandName}?</div>
               <div style={{ fontSize: 14, color: 'var(--muted)' }}>Поможем оформить обращение к производителю — напишите нам.</div>
@@ -310,7 +310,7 @@ export function BrandPage({ brandName, seo, items, categoryFacets, stats, faq = 
                 textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
               }}
             >
-              💬 Написать в Telegram
+              Написать в Telegram
             </a>
           </div>
         </div>

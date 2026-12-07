@@ -32,7 +32,7 @@ export default function PriceNoticePage() {
       </ol>
 
       <div style={{
-        marginTop: 36, padding: '22px 26px', borderRadius: 16,
+        marginTop: 36, padding: '22px 26px', borderRadius: 10,
         background: 'var(--surface2)', border: '1px solid var(--border)',
         fontSize: 15.5, lineHeight: 1.6,
       }}>

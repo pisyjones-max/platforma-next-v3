@@ -56,7 +56,7 @@ export default function DeliveryPage() {
           <div key={i} style={{
             background: 'var(--surface2)',
             border: '1px solid var(--border)',
-            borderRadius: 16, padding: '28px 24px',
+            borderRadius: 10, padding: '28px 24px',
           }}>
             <div style={{ fontSize: 36, marginBottom: 14 }}>{card.icon}</div>
             <div style={{ fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 17, marginBottom: 12 }}>{card.title}</div>
@@ -67,12 +67,12 @@ export default function DeliveryPage() {
         ))}
       </div>
 
-      <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 16, padding: '28px 32px', marginBottom: 32 }}>
+      <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10, padding: '28px 32px', marginBottom: 32 }}>
         <h2 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 700, marginBottom: 16 }}>Зоны доставки</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8 }}>
           {['Новохаритоново', 'Гжель', 'Электросталь', 'Балашиха', 'Железнодорожный', 'Реутов', 'Люберцы', 'Раменское', 'Жуковский', 'Домодедово', 'Бронницы', 'Коломна', 'Воскресенск', 'Орехово-Зуево', 'Щёлково', 'Лосино-Петровский'].map((city, i) => (
             <div key={i} style={{ fontSize: 14, color: 'var(--muted)', padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
-              📍 {city}
+              {city}
             </div>
           ))}
         </div>
@@ -81,9 +81,9 @@ export default function DeliveryPage() {
         </p>
       </div>
 
-      <div style={{ background: '#1B2329', borderRadius: 16, padding: '28px 32px', color: '#fff', marginBottom: 32 }}>
+      <div style={{ background: '#1B2329', borderRadius: 10, padding: '28px 32px', color: '#fff', marginBottom: 32 }}>
         <div style={{ fontFamily: 'var(--fh)', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>
-          🚚 Быстрая доставка
+          Быстрая доставка
         </div>
         <div style={{ fontSize: 15, opacity: 0.75, lineHeight: 1.6 }}>
           Привезём на объект или доставим в пункт выдачи заказов Яндекс Маркета — выбирайте удобный вариант.
@@ -91,9 +91,9 @@ export default function DeliveryPage() {
         </div>
       </div>
 
-      <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 16, padding: '28px 32px' }}>
+      <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10, padding: '28px 32px' }}>
         <h2 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 700, marginBottom: 12 }}>
-          📦 Отправка в пункт выдачи (Яндекс Маркет, Ozon, Avito и др.)
+          Отправка в пункт выдачи (Яндекс Маркет, Ozon, Avito и др.)
         </h2>
         <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.6 }}>
           Удобно, если вам ближе забрать заказ в привычном ПВЗ, а не ждать курьера или ехать на склад —

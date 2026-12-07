@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { imgUrl } from '@/lib/image'
 import { fmt } from '@/lib/price'
+import { BoxIcon } from '@/components/ui/Icons'
 
 interface Suggestion {
   id: string
@@ -91,7 +92,7 @@ export function SearchBox() {
             >
               {s.img
                 ? <img src={imgUrl(s.img)} alt={s.title} />
-                : <div className="srch-item-ph">📦</div>
+                : <div className="srch-item-ph"><BoxIcon size={20} /></div>
               }
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="srch-item-title">{s.title}</div>

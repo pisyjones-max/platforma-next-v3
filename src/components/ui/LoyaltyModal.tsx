@@ -129,7 +129,7 @@ export function LoyaltyModal() {
             {/* Форма */}
             {sent ? (
               <div style={{ textAlign: 'center', padding: '24px 0' }}>
-                <div style={{ fontSize: 44, marginBottom: 12 }}>🎉</div>
+
                 <div style={{ fontFamily: 'var(--fh)', fontSize: 16, fontWeight: 700, marginBottom: 8 }}>
                   Заявка принята!
                 </div>
@@ -155,7 +155,7 @@ export function LoyaltyModal() {
                   </div>
                   <button className="co-submit" onClick={handleSubmit} disabled={loading}
                     style={{ background: 'var(--dark)' }}>
-                    {loading ? 'Отправка...' : '🎁 Получить карту + 15 000 баллов'}
+                    {loading ? 'Отправка...' : 'Получить карту + 15 000 баллов'}
                   </button>
                   <p className="privacy-note" style={{ textAlign: 'center' }}>
                     Нажимая кнопку, вы соглашаетесь с{' '}

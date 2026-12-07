@@ -7,6 +7,7 @@ import { productSlug } from '@/lib/slug'
 import { useCart } from '@/context/CartContext'
 import { useUI } from '@/context/UIContext'
 import type { CrossSellProduct } from '@/lib/crossSell'
+import { BoxIcon } from '@/components/ui/Icons'
 
 interface Props {
   products: CrossSellProduct[]
@@ -87,7 +88,7 @@ export function CrossSellSection({ products }: Props) {
                 <div className="pthumb">
                   {v.images?.[0]
                     ? <img src={imgUrl(v.images[0])} alt={p.title} loading="lazy" />
-                    : <div className="ph">📦</div>
+                    : <div className="ph"><BoxIcon size={32} /></div>
                   }
                 </div>
                 <div className="pinfo">
@@ -124,7 +125,7 @@ export function CrossSellSection({ products }: Props) {
           disabled={selectedCount === 0}
           onClick={handleAddKit}
         >
-          {justAdded ? '✓ Добавлено в корзину' : `+ Добавить комплект (${selectedCount})`}
+          {justAdded ? 'Добавлено в корзину' : `+ Добавить комплект (${selectedCount})`}
         </button>
       </div>
     </div>

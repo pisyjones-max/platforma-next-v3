@@ -102,7 +102,7 @@ export function SidingHubPage({ options, faq }: Props) {
         <h2 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 800, margin: '0 0 14px' }}>
           Виды сайдинга в сравнении
         </h2>
-        <div style={{ overflowX: 'auto', border: '1px solid var(--border)', borderRadius: 14 }}>
+        <div style={{ overflowX: 'auto', border: '1px solid var(--border)', borderRadius: 10 }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
             <thead>
               <tr style={{ background: 'var(--surface2)' }}>
@@ -137,10 +137,10 @@ export function SidingHubPage({ options, faq }: Props) {
       {/* --- Бренд Docke --- */}
       <div style={{
         marginTop: 32, padding: '20px 24px', background: 'var(--surface)',
-        border: '1px solid var(--border)', borderRadius: 16,
+        border: '1px solid var(--border)', borderRadius: 10,
         display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
       }}>
-        <span style={{ fontSize: 28 }}>🏭</span>
+
         <div style={{ flex: 1, minWidth: 220 }}>
           <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4 }}>Сайдинг Docke (Деке)</div>
           <div style={{ fontSize: 14, color: 'var(--muted)' }}>
@@ -174,7 +174,7 @@ export function SidingHubPage({ options, faq }: Props) {
                 style={{
                   background: 'var(--surface)',
                   border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
-                  borderRadius: 14,
+                  borderRadius: 10,
                   overflow: 'hidden',
                   transition: 'border-color .2s',
                 }}
@@ -214,11 +214,11 @@ export function SidingHubPage({ options, faq }: Props) {
 
       {/* --- CTA --- */}
       <div style={{
-        marginTop: 32, padding: '24px 28px', background: 'rgba(232,83,29,.08)',
-        border: '1px solid rgba(232,83,29,.25)', borderRadius: 16,
+        marginTop: 32, padding: '24px 28px', background: 'var(--panel)',
+        border: '1px solid #C5CDC9', borderLeft: '3px solid #E8531D', borderRadius: 10,
         display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
       }}>
-        <span style={{ fontSize: 30 }}>📐</span>
+
         <div style={{ flex: 1, minWidth: 220 }}>
           <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4 }}>Не определились с видом сайдинга?</div>
           <div style={{ fontSize: 14, color: 'var(--muted)' }}>
@@ -233,7 +233,7 @@ export function SidingHubPage({ options, faq }: Props) {
             textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
           }}
         >
-          🧮 Посчитать самому
+          Посчитать самому
         </Link>
         <a
           href="https://t.me/platforma_roof" target="_blank" rel="noopener noreferrer"
@@ -243,7 +243,7 @@ export function SidingHubPage({ options, faq }: Props) {
             textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
           }}
         >
-          💬 Написать в Telegram
+          Написать в Telegram
         </a>
       </div>
     </div>

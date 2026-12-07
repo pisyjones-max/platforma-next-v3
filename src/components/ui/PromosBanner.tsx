@@ -120,7 +120,7 @@ export function PromosBanner() {
                 fontSize: 12,
                 fontWeight: 700,
                 padding: '2px 8px',
-                borderRadius: 20,
+                borderRadius: 6,
                 marginBottom: 6,
               }}>{p.discount}</span>
             )}

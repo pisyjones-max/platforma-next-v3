@@ -6,7 +6,7 @@ import { DESIGN_PROJECT_PRICE } from '@/lib/constants'
 export function DesignPromoBanner() {
   return (
     <Link href="/dizayn-proekt" className="design-promo">
-      <div className="design-promo-badge">🎁 Новое</div>
+      <div className="design-promo-badge">Новое</div>
       <div className="design-promo-body">
         <div className="design-promo-title">
           Дизайн-проект вашего дома и участка — бесплатно

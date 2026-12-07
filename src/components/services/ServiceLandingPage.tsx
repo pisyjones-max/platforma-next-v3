@@ -15,11 +15,11 @@ export function ServiceLandingPage({ service }: { service: ServiceConfig }) {
       {/* Hero */}
       <div style={{ textAlign: 'center', margin: '28px 0 40px' }}>
         <div style={{
-          display: 'inline-block', padding: '6px 14px', borderRadius: 20,
+          display: 'inline-block', padding: '6px 14px', borderRadius: 6,
           background: 'var(--surface2)', border: '1px solid var(--border)',
           fontSize: 13, fontWeight: 700, color: 'var(--muted)', marginBottom: 16,
         }}>
-          🛠 Партнёрская услуга
+          Партнёрская услуга
         </div>
         <h1 style={{
           fontFamily: 'var(--fh)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: 800,
@@ -40,7 +40,7 @@ export function ServiceLandingPage({ service }: { service: ServiceConfig }) {
       }}>
         {service.steps.map((step, i) => (
           <div key={i} style={{
-            background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14,
+            background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '18px 16px',
           }}>
             <div style={{ fontSize: 26, marginBottom: 8 }}>{step.icon}</div>

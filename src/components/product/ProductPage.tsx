@@ -20,6 +20,7 @@ import type { Product } from '@/types/catalog'
 import type { CrossSellProduct } from '@/lib/crossSell'
 import type { FaqItem } from '@/lib/productFaq'
 import { PriceNotice } from '@/components/ui/PriceNotice'
+import { BoxIcon } from '@/components/ui/Icons'
 
 export type RelatedProduct = {
   id: string
@@ -152,7 +153,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
             style={{ cursor: 'zoom-in' }}>
             {imgs.length > 0
               ? <img src={imgUrl(imgs[imgIdx])} alt={product.title} loading="eager" />
-              : <div className="ph-big">📦</div>
+              : <div className="ph-big"><BoxIcon size={64} /></div>
             }
           </div>
           {imgs.length > 1 && (
@@ -299,12 +300,12 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
               + В корзину
             </button>
             <button className="prod-call-btn" onClick={() => setCallOpen(o => !o)}>
-              📞 Перезвоните мне
+              Перезвоните мне
             </button>
           </div>
 
           <DeliveryCountdown />
-          <div style={{ marginTop: 8, fontSize: 13, color: 'var(--muted)' }}>🚚 {DELIVERY_TAGLINE}</div>
+          <div style={{ marginTop: 8, fontSize: 13, color: 'var(--muted)' }}>{DELIVERY_TAGLINE}</div>
 
           <AskKevPresets productTitle={product.title} />
 
@@ -312,7 +313,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
           {callOpen && (
             <div className="prod-callback">
               {callSent ? (
-                <div className="prod-callback-ok">✅ Перезвоним в течение 15 минут!</div>
+                <div className="prod-callback-ok">Перезвоним в течение 15 минут!</div>
               ) : (
                 <>
                   <input className="finp" placeholder="+7 (___) ___-__-__" value={callPhone} inputMode="tel"
@@ -331,10 +332,10 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
 
           {/* Преимущества */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
-            {['🚚 Доставка по МО', '✅ Гарантия', '💳 Кэшбэк 0.5%'].map((t, i) => (
+            {['Доставка по МО', 'Гарантия', 'Кэшбэк 0.5%'].map((t, i) => (
               <div key={i} style={{
                 fontSize: 12, fontWeight: 500, background: 'var(--surface2)',
-                border: '1px solid var(--border)', padding: '4px 10px', borderRadius: 20,
+                border: '1px solid var(--border)', padding: '4px 10px', borderRadius: 6,
                 color: 'var(--muted)',
               }}>{t}</div>
             ))}
@@ -387,7 +388,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
                   style={{
                     background: 'var(--surface)',
                     border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
-                    borderRadius: 14,
+                    borderRadius: 10,
                     overflow: 'hidden',
                     transition: 'border-color .2s',
                   }}
@@ -452,7 +453,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
                 <div className="pthumb">
                   {p.image
                     ? <img src={imgUrl(p.image)} alt={p.title} loading="lazy" />
-                    : <div className="ph">📦</div>
+                    : <div className="ph"><BoxIcon size={32} /></div>
                   }
                 </div>
                 <div className="pinfo">

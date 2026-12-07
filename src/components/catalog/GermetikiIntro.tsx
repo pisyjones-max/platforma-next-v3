@@ -15,7 +15,7 @@ export function GermetikiIntro() {
         {GERMETIKI_TYPES.map(t => (
           <div
             key={t.title}
-            style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 14, padding: 18 }}
+            style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10, padding: 18 }}
           >
             <div style={{ fontSize: 24, marginBottom: 8 }}>{t.icon}</div>
             <div style={{ fontWeight: 700, fontSize: 14.5, marginBottom: 6 }}>{t.title}</div>
@@ -29,7 +29,7 @@ export function GermetikiIntro() {
         {GERMETIKI_FAQ.map(item => (
           <details
             key={item.q}
-            style={{ background: 'var(--surface)', border: '1.5px solid var(--border)', borderRadius: 14, padding: '14px 18px' }}
+            style={{ background: 'var(--surface)', border: '1.5px solid var(--border)', borderRadius: 10, padding: '14px 18px' }}
           >
             <summary style={{ fontSize: 14.5, fontWeight: 600, cursor: 'pointer' }}>{item.q}</summary>
             <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.65, marginTop: 10 }}>{item.a}</p>

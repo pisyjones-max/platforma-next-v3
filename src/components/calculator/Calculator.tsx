@@ -15,15 +15,15 @@ import { DeckCalculator } from './DeckCalculator'
 interface Props { groupSlug?: string; catSlug: string; catName: string; product?: Product }
 
 const TITLES: Record<Exclude<CalcType, null>, string> = {
-  roofing: '🏗️ Калькулятор кровли',
-  gutter: '🌧️ Калькулятор водостока',
-  insulation: '🧱 Калькулятор утеплителя',
-  screws: '🔩 Калькулятор саморезов',
-  siding: '🏠 Калькулятор фасада',
-  sheet: '📐 Калькулятор листов',
-  liquid: '🧴 Калькулятор расхода',
-  fence: '🧱 Калькулятор забора',
-  deck: '🪵 Калькулятор террасы',
+  roofing: 'Калькулятор кровли',
+  gutter: 'Калькулятор водостока',
+  insulation: 'Калькулятор утеплителя',
+  screws: 'Калькулятор саморезов',
+  siding: 'Калькулятор фасада',
+  sheet: 'Калькулятор листов',
+  liquid: 'Калькулятор расхода',
+  fence: 'Калькулятор забора',
+  deck: 'Калькулятор террасы',
 }
 
 // Calculator — тонкая обёртка-аккордеон. Вся логика расчёта и UI —

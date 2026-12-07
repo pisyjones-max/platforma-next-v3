@@ -87,7 +87,7 @@ export function ScrewsCalculator({ product }: Props) {
         </div>
         {product && (
           <button onClick={handleAdd} className="calcw-primary-btn" style={{ marginTop: 0 }}>
-            {added ? '✓ Добавлено!' : '+ В корзину'}
+            {added ? 'Добавлено!' : '+ В корзину'}
           </button>
         )}
       </div>

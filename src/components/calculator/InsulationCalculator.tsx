@@ -120,7 +120,7 @@ export function InsulationCalculator({ product }: Props) {
         </p>
         {product && (
           <button onClick={handleAdd} className="calcw-primary-btn">
-            {added ? '✓ Добавлено!' : `+ В корзину (${result.qty} уп.)`}
+            {added ? 'Добавлено!' : `+ В корзину (${result.qty} уп.)`}
           </button>
         )}
       </div>

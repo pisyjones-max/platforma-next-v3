@@ -65,7 +65,7 @@ export function SosediFunnel() {
         </div>
 
         <span style={{
-          display: 'inline-block', padding: '5px 14px', borderRadius: 20,
+          display: 'inline-block', padding: '5px 14px', borderRadius: 6,
           background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
           fontSize: 12.5, fontWeight: 700, color: 'var(--accent)', marginBottom: 18,
         }}>
@@ -132,7 +132,7 @@ export function SosediFunnel() {
       <div style={{ maxWidth: 1040, margin: '0 auto', padding: '28px 20px 44px' }}>
         <div style={{ textAlign: 'center', marginBottom: 8 }}>
           <span style={{
-            display: 'inline-block', padding: '5px 14px', borderRadius: 20,
+            display: 'inline-block', padding: '5px 14px', borderRadius: 6,
             background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
             fontSize: 12.5, fontWeight: 700, letterSpacing: 0.3, color: 'var(--accent)',
           }}>
@@ -160,12 +160,12 @@ export function SosediFunnel() {
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
             {needOpt.catalogHref && (
               <Link href={needOpt.catalogHref} style={pillLinkStyle}>
-                🧱 {needOpt.id === 'unsure' ? 'Посмотреть каталог' : `Материалы «${needOpt.label}» в каталоге`} →
+                {needOpt.id === 'unsure' ? 'Посмотреть каталог' : `Материалы «${needOpt.label}» в каталоге`} →
               </Link>
             )}
             {needOpt.serviceHref && (
               <Link href={needOpt.serviceHref} style={pillLinkStyle}>
-                🤝 Найти бригаду на монтаж →
+                Найти бригаду на монтаж →
               </Link>
             )}
           </div>
@@ -188,7 +188,7 @@ export function SosediFunnel() {
           </div>
 
           <div id="form">
-            <div style={{ background: '#fff', borderRadius: 18, padding: '22px', color: 'var(--text)' }}>
+            <div style={{ background: '#fff', borderRadius: 10, padding: '22px', color: 'var(--text)' }}>
               <CardIssueForm
                 ctaLabel={`Забрать ${CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов`}
                 intent={intent}
@@ -221,7 +221,7 @@ export function SosediFunnel() {
             { val: `+${REFERRAL_BONUS_POINTS.toLocaleString('ru-RU')}`, unit: 'баллов', label: 'за приглашённого соседа' },
             { val: `${REVIEW_BONUS_MIN}–${REVIEW_BONUS_MAX}`, unit: 'баллов', label: 'за фото-отзыв о вашей стройке' },
           ].map((s, i) => (
-            <div key={i} style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '22px 16px', textAlign: 'center' }}>
+            <div key={i} style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 10, padding: '22px 16px', textAlign: 'center' }}>
               <div style={{ fontFamily: 'var(--fh)', fontSize: 'clamp(22px, 6vw, 28px)', fontWeight: 800, color: 'var(--accent)', lineHeight: 1.15, wordBreak: 'break-word' }}>
                 {s.val}
               </div>
@@ -245,7 +245,7 @@ export function SosediFunnel() {
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
           {CITIES.map(c => (
-            <span key={c.slug} style={{ padding: '7px 14px', borderRadius: 20, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', fontSize: 13, fontWeight: 600 }}>
+            <span key={c.slug} style={{ padding: '7px 14px', borderRadius: 6, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', fontSize: 13, fontWeight: 600 }}>
               {c.name}
             </span>
           ))}
@@ -272,7 +272,7 @@ export function SosediFunnel() {
       </div>
 
       <div style={{ maxWidth: 480, margin: '0 auto', padding: '48px 20px 100px', textAlign: 'center' }}>
-        <a href="#form" style={{ display: 'inline-block', width: '100%', padding: '16px 24px', borderRadius: 14, background: 'var(--accent)', color: '#1a1408', fontFamily: 'var(--fh)', fontWeight: 800, fontSize: 16, textDecoration: 'none' }}>
+        <a href="#form" style={{ display: 'inline-block', width: '100%', padding: '16px 24px', borderRadius: 10, background: 'var(--accent)', color: '#1a1408', fontFamily: 'var(--fh)', fontWeight: 800, fontSize: 16, textDecoration: 'none' }}>
           Забрать {CARD_WELCOME_BONUS.toLocaleString('ru-RU')} баллов →
         </a>
         {PHONE_CALLS_ENABLED && (
@@ -302,13 +302,13 @@ export function SosediFunnel() {
 }
 
 const quizButtonStyle: React.CSSProperties = {
-  padding: '20px 22px', borderRadius: 14, border: '1px solid rgba(255,255,255,0.15)',
+  padding: '20px 22px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.15)',
   background: 'rgba(255,255,255,0.06)', color: '#fff', fontSize: 19, fontWeight: 700,
   cursor: 'pointer', textAlign: 'left', lineHeight: 1.35,
 }
 
 const pillLinkStyle: React.CSSProperties = {
-  padding: '9px 16px', borderRadius: 20, background: 'rgba(255,255,255,0.08)',
+  padding: '9px 16px', borderRadius: 6, background: 'rgba(255,255,255,0.08)',
   border: '1px solid rgba(255,255,255,0.15)', color: '#fff', fontSize: 13.5,
   fontWeight: 600, textDecoration: 'none',
 }

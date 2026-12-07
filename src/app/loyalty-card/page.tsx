@@ -39,11 +39,11 @@ export default function LoyaltyCardPage() {
       {/* Hero */}
       <div style={{ textAlign: 'center', marginBottom: 40 }}>
         <div style={{
-          display: 'inline-block', padding: '6px 14px', borderRadius: 20,
+          display: 'inline-block', padding: '6px 14px', borderRadius: 6,
           background: 'var(--surface2)', border: '1px solid var(--border)',
           fontSize: 13, fontWeight: 700, color: 'var(--muted)', marginBottom: 16,
         }}>
-          💳 Карта лояльности PLATFORMA
+          Карта лояльности PLATFORMA
         </div>
         <h1 style={{
           fontFamily: 'var(--fh)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: 800,
@@ -65,7 +65,7 @@ export default function LoyaltyCardPage() {
       }}>
         {BENEFITS.map((b, i) => (
           <div key={i} style={{
-            background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14,
+            background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '18px 16px',
           }}>
             <div style={{ fontSize: 24, marginBottom: 8 }}>{b.icon}</div>
@@ -83,7 +83,7 @@ export default function LoyaltyCardPage() {
         <div>
           <h2 className="prod-section-title" style={{ marginBottom: 14 }}>Как это работает</h2>
           <div style={{
-            background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 14,
+            background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '20px 18px', display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <ConditionRow

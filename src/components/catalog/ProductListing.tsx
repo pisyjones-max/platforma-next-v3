@@ -136,7 +136,7 @@ export function ProductListing({
       <div className="fbar">
         <input
           className="fbar-search"
-          placeholder="🔍 Поиск..."
+          placeholder="Поиск..."
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
@@ -144,7 +144,7 @@ export function ProductListing({
           <button type="button" className="btn-sm" onClick={resetAll}>Сбросить фильтры</button>
         )}
         <button type="button" className="btn-sm brand-mobile-btn" onClick={() => setMobileOpen(true)}>
-          ⚙ Фильтры{hasActiveFilters ? ' •' : ''}
+          Фильтры{hasActiveFilters ? ' •' : ''}
         </button>
         <select
           className="cf-sort" aria-label="Сортировка"
@@ -183,9 +183,9 @@ export function ProductListing({
           {initialProducts.length === 0 ? (
             <div style={{
               textAlign: 'center', padding: '56px 24px', background: 'var(--surface)',
-              border: '1px solid var(--border)', borderRadius: 16,
+              border: '1px solid var(--border)', borderRadius: 10,
             }}>
-              <div style={{ fontSize: 34, marginBottom: 12 }}>📦</div>
+
               <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 8px' }}>
                 Товар временно отсутствует
               </h2>
@@ -198,7 +198,7 @@ export function ProductListing({
                 className="btn-sm primary"
                 style={{ display: 'inline-block', padding: '11px 22px', textDecoration: 'none' }}
               >
-                💬 Написать в Telegram
+                Написать в Telegram
               </a>
             </div>
           ) : (

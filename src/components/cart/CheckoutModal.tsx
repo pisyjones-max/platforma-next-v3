@@ -158,7 +158,7 @@ export function CheckoutModal() {
                   <span>{fmt(finalTotal)} ₽</span>
                 </div>
                 {cashback > 0 && (
-                  <div className="co-cashback-note">💳 +{fmt(cashback)} ₽ вернётся на карту PLATFORMA</div>
+                  <div className="co-cashback-note">+{fmt(cashback)} ₽ вернётся на карту PLATFORMA</div>
                 )}
               </div>
 

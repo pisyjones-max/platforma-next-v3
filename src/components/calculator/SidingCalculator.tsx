@@ -110,7 +110,7 @@ export function SidingCalculator({ product, catSlug }: Props) {
         </p>
         {product && (
           <button onClick={handleAdd} className="calcw-primary-btn">
-            {added ? '✓ Добавлено!' : `+ В корзину (${result.qty} уп. панелей)`}
+            {added ? 'Добавлено!' : `+ В корзину (${result.qty} уп. панелей)`}
           </button>
         )}
       </div>

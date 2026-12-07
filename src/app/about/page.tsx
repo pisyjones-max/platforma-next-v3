@@ -20,7 +20,7 @@ export default function AboutPage() {
       {/* Hero */}
       <div style={{
         background: '#1B2329',
-        borderRadius: 20, padding: '40px 36px', color: '#fff', marginBottom: 40,
+        borderRadius: 6, padding: '40px 36px', color: '#fff', marginBottom: 40,
       }}>
         <div style={{ fontFamily: 'var(--fh)', fontSize: 24, fontWeight: 800, marginBottom: 16 }}>
           PLAT<em style={{ color: 'var(--accent)' }}>FORMA</em>
@@ -42,7 +42,7 @@ export default function AboutPage() {
         ].map((s, i) => (
           <div key={i} style={{
             background: 'var(--surface2)', border: '1px solid var(--border)',
-            borderRadius: 14, padding: '24px 20px', textAlign: 'center',
+            borderRadius: 10, padding: '24px 20px', textAlign: 'center',
           }}>
             <div style={{ fontFamily: 'var(--fh)', fontSize: 28, fontWeight: 800, color: 'var(--accent)', marginBottom: 6 }}>{s.val}</div>
             <div style={{ fontSize: 14, color: 'var(--muted)' }}>{s.lbl}</div>
@@ -63,7 +63,7 @@ export default function AboutPage() {
         ].map((item, i) => (
           <div key={i} style={{
             background: 'var(--surface2)', border: '1px solid var(--border)',
-            borderRadius: 14, padding: '22px 20px',
+            borderRadius: 10, padding: '22px 20px',
           }}>
             <div style={{ fontSize: 30, marginBottom: 12 }}>{item.icon}</div>
             <div style={{ fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 15.5, marginBottom: 8 }}>{item.title}</div>
@@ -73,7 +73,7 @@ export default function AboutPage() {
       </div>
 
       {/* Contacts */}
-      <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 16, padding: '28px 32px' }}>
+      <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10, padding: '28px 32px' }}>
         <h2 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 700, marginBottom: 20 }}>Контакты</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {[

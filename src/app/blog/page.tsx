@@ -26,7 +26,7 @@ export default function BlogIndexPage() {
               display: 'block',
               background: 'var(--surface2)',
               border: '1px solid var(--border)',
-              borderRadius: 16,
+              borderRadius: 10,
               padding: '20px 24px',
               textDecoration: 'none',
               color: 'inherit',

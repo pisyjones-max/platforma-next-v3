@@ -45,11 +45,11 @@ export default function DesignProjectPage() {
       {/* Hero */}
       <div style={{ textAlign: 'center', marginBottom: 40 }}>
         <div style={{
-          display: 'inline-block', padding: '6px 14px', borderRadius: 20,
+          display: 'inline-block', padding: '6px 14px', borderRadius: 6,
           background: 'var(--surface2)', border: '1px solid var(--border)',
           fontSize: 13, fontWeight: 700, color: 'var(--muted)', marginBottom: 16,
         }}>
-          🎁 Дизайн-проект дома и участка
+          Дизайн-проект дома и участка
         </div>
         <h1 style={{
           fontFamily: 'var(--fh)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: 800,
@@ -81,7 +81,7 @@ export default function DesignProjectPage() {
       }}>
         {STEPS.map((s, i) => (
           <div key={i} style={{
-            background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14,
+            background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '18px 16px',
           }}>
             <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
@@ -101,7 +101,7 @@ export default function DesignProjectPage() {
         <div>
           <h2 className="prod-section-title" style={{ marginBottom: 14 }}>Условия акции</h2>
           <div style={{
-            background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 14,
+            background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10,
             padding: '20px 18px', display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <ConditionRow

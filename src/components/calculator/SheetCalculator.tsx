@@ -136,7 +136,7 @@ export function SheetCalculator({ product }: Props) {
         </p>
         {product && (
           <button onClick={handleAdd} className="calcw-primary-btn">
-            {added ? '✓ Добавлено!' : `+ В корзину (${result.qty} лист.)`}
+            {added ? 'Добавлено!' : `+ В корзину (${result.qty} лист.)`}
           </button>
         )}
       </div>

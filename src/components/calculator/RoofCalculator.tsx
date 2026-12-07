@@ -104,7 +104,7 @@ export function RoofCalculator({ product, catSlug }: Props) {
         </p>
         {product && (
           <button onClick={handleAdd} className="calcw-primary-btn">
-            {added ? '✓ Добавлено!' : `+ В корзину (${result.qty} шт. материала)`}
+            {added ? 'Добавлено!' : `+ В корзину (${result.qty} шт. материала)`}
           </button>
         )}
       </div>

@@ -5,6 +5,7 @@ import { useUI } from '@/context/UIContext'
 import { imgUrl } from '@/lib/image'
 import { fmt, salePrice } from '@/lib/price'
 import type { Product } from '@/types/catalog'
+import { BoxIcon } from '@/components/ui/Icons'
 
 interface Props { product: Product | null; onClose: () => void }
 
@@ -49,7 +50,7 @@ export function ProductModal({ product, onClose }: Props) {
                     <img src={imgUrl(src)} alt={product.title} loading={i === 0 ? 'eager' : 'lazy'} />
                   </div>
                 ))
-              : <div className="mgal-slide"><span className="ph-big">📦</span></div>
+              : <div className="mgal-slide"><span className="ph-big"><BoxIcon size={64} /></span></div>
             }
           </div>
           {imgs.length > 1 && (

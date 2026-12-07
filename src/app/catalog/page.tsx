@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getCatalog } from '@/lib/catalog'
+import { groupByTask } from '@/lib/taskGroups'
 import type { Metadata } from 'next'
 
 // См. комментарий в src/lib/catalog.ts — каталог читается с диска в рантайме,
@@ -13,35 +14,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/catalog' },
 }
 
-const GROUP_EMOJI: Record<string, string> = {
-  krovlya: '🏠',
-  sayding: '🏗️',
-  'fasadnye-materialy': '🧱',
-  vodostoki: '🌧️',
-  drenazh: '💧',
-  utepliteli: '🌡️',
-  'gidro-paro-izolyaciya': '🛡️',
-  krovelnie_membrany: '📋',
-  profnastil: '🔩',
-  metallocherepica: '🏘️',
-  'bitumnaya-cherepica': '🔷',
-  'kompozitnaya-cherepica': '💎',
-  'gibkaya-cherepica': '🔶',
-  shtukaturka: '🪣',
-  kreplenia: '🔧',
-  'dobornye-elementy': '📐',
-  'fasadnye-paneli': '🏢',
-  'dekorativnye-elementy': '✨',
-  'krovelnye-aksessuary': '🔑',
-  'vodonagrewateli': '♨️',
-}
-
 export default function CatalogPage() {
   const catalog = getCatalog()
   const groups = Object.entries(catalog.groups)
+  const columns = groupByTask(groups)
 
   return (
-    <div id="main">
+    <div id="main" className="pg">
       <nav className="breadcrumb">
         <span className="bc-item bc-cur">Каталог</span>
       </nav>
@@ -53,25 +32,29 @@ export default function CatalogPage() {
         </div>
       </div>
 
-      <div className="ggrid">
-        {groups.map(([slug, group]) => {
-          const catCount = group.categories.length
-          const totalProducts = group.categories.reduce((sum, catSlug) => {
-            const cat = catalog.categories.find(c => c.slug === catSlug)
-            return sum + (cat?.products.length ?? 0)
-          }, 0)
-          const emoji = GROUP_EMOJI[slug] ?? '📦'
-
-          return (
-            <Link key={slug} href={`/catalog/group/${slug}`} className="gcard">
-              <div className="gcard-info">
-                <div style={{ fontSize: 32, marginBottom: 8 }}>{emoji}</div>
-                <h2 className="gcard-name">{group.name}</h2>
-                <p className="gcard-meta">{catCount} категорий · {totalProducts} товаров</p>
-              </div>
-            </Link>
-          )
-        })}
+      <div className="hm-index index-lg">
+        {columns.map(col => (
+          <div key={col.title}>
+            <div className="hm-col-title">{col.title}</div>
+            <ul>
+              {col.items.map(([slug, group]) => {
+                const catCount = group.categories.length
+                const totalProducts = group.categories.reduce((sum, catSlug) => {
+                  const cat = catalog.categories.find(c => c.slug === catSlug)
+                  return sum + (cat?.products.length ?? 0)
+                }, 0)
+                return (
+                  <li key={slug}>
+                    <Link href={`/catalog/group/${slug}`} className="gl">
+                      <h2 className="nm">{group.name}</h2>
+                      <span className="sub">{catCount} категорий · {totalProducts} товаров</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   )

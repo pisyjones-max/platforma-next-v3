@@ -97,7 +97,7 @@ export function GutterCalculator({ product, catSlug }: Props) {
         </p>
         {product && (
           <button onClick={handleAdd} className="calcw-primary-btn">
-            {added ? '✓ Добавлено!' : `+ В корзину (${result.qty} шт. жёлоба)`}
+            {added ? 'Добавлено!' : `+ В корзину (${result.qty} шт. жёлоба)`}
           </button>
         )}
       </div>

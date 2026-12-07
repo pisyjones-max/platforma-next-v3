@@ -130,7 +130,7 @@ export function GroupDetailPage({ groupSlug, group, categories: cats, comparison
             <h2 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 800, margin: '0 0 14px' }}>
               Материалы в сравнении
             </h2>
-            <div style={{ overflowX: 'auto', border: '1px solid var(--border)', borderRadius: 14 }}>
+            <div style={{ overflowX: 'auto', border: '1px solid var(--border)', borderRadius: 10 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
                 <thead>
                   <tr style={{ background: 'var(--surface2)' }}>
@@ -209,7 +209,7 @@ export function GroupDetailPage({ groupSlug, group, categories: cats, comparison
                   style={{
                     background: 'var(--surface)',
                     border: `1.5px solid ${isOpen ? 'rgba(232,83,29,.4)' : 'var(--border)'}`,
-                    borderRadius: 14,
+                    borderRadius: 10,
                     overflow: 'hidden',
                     transition: 'border-color .2s',
                   }}
@@ -250,11 +250,11 @@ export function GroupDetailPage({ groupSlug, group, categories: cats, comparison
 
       {comparison && comparison.length > 0 && (
         <div style={{
-          marginTop: 32, padding: '24px 28px', background: 'rgba(232,83,29,.08)',
-          border: '1px solid rgba(232,83,29,.25)', borderRadius: 16,
+          marginTop: 32, padding: '24px 28px', background: 'var(--panel)',
+          border: '1px solid #C5CDC9', borderLeft: '3px solid #E8531D', borderRadius: 10,
           display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
         }}>
-          <span style={{ fontSize: 30 }}>📐</span>
+
           <div style={{ flex: 1, minWidth: 220 }}>
             <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4 }}>Не определились с материалом?</div>
             <div style={{ fontSize: 14, color: 'var(--muted)' }}>
@@ -270,7 +270,7 @@ export function GroupDetailPage({ groupSlug, group, categories: cats, comparison
                 textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
               }}
             >
-              🧮 Посчитать самому
+              Посчитать самому
             </Link>
           )}
           <a
@@ -281,7 +281,7 @@ export function GroupDetailPage({ groupSlug, group, categories: cats, comparison
               textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
             }}
           >
-            💬 Написать в Telegram
+            Написать в Telegram
           </a>
         </div>
       )}

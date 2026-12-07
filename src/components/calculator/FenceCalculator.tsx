@@ -87,7 +87,7 @@ export function FenceCalculator({ product, catSlug = '' }: Props) {
         </p>
         {product && (
           <button onClick={handleAdd} className="calcw-primary-btn">
-            {added ? '✓ Добавлено!' : `+ В корзину (${result.qty} шт.)`}
+            {added ? 'Добавлено!' : `+ В корзину (${result.qty} шт.)`}
           </button>
         )}
       </div>
