@@ -32,9 +32,9 @@ export function SiteOrderBonusBanner() {
       } catch { /* закрыли окно «поделиться» — не прячем баннер */ }
     }
     return (
-      <div className="price-promo" id="share-card-banner">
+      <div className="price-promo price-promo--bonus" id="share-card-banner">
         <div className="price-promo-body">
-          <div className="price-promo-badge">🤝 Приведи соседа</div>
+          <div className="price-promo-badge">Приведи соседа</div>
           <div className="price-promo-title">Поделитесь картой — вы и сосед получите по +{REFERRAL_BONUS_POINTS} баллов</div>
           <div className="price-promo-sub">Отправьте свою ссылку тому, кто ещё не оформил карту.</div>
         </div>
@@ -48,9 +48,9 @@ export function SiteOrderBonusBanner() {
   }
 
   return (
-    <Link href="/loyalty-card" className="price-promo" id="site-order-bonus-banner">
+    <Link href="/loyalty-card" className="price-promo price-promo--bonus" id="site-order-bonus-banner">
       <div className="price-promo-body">
-        <div className="price-promo-badge">🎁 Бонус за заказ на сайте</div>
+        <div className="price-promo-badge">Бонус за заказ на сайте</div>
         <div className="price-promo-title">
           Оформите заказ сами на сайте — получите дополнительный кэшбэк сверх обычного
         </div>

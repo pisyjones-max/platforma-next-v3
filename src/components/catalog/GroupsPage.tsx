@@ -1,37 +1,13 @@
 'use client'
 import Link from 'next/link'
 import { PHONE_NUMBER, PHONE_CALLS_ENABLED } from '@/lib/constants'
+import { groupByTask } from '@/lib/taskGroups'
 import { HomeCalculator } from '@/components/ui/HomeCalculator'
 import { HomeFAQ } from '@/components/ui/HomeFAQ'
 import { PriceMatchBanner } from '@/components/pricematch/PriceMatchBanner'
 import { SiteOrderBonusBanner } from '@/components/loyalty/SiteOrderBonusBanner'
 import { BrandsMarquee } from '@/components/catalog/BrandsMarquee'
-import { WalkingMascot } from '@/components/ui/WalkingMascot'
-
-const GROUP_ICONS: Record<string, string> = {
-  'krovlya':                 '🏠',
-  'sayding':                 '🧩',
-  'fasadnye-materialy':      '🏗️',
-  'vodostoki':               '🌧️',
-  'drenazh':                 '💧',
-  'terrasnaya-doska-dpk':    '🪵',
-  'izolyatsiya':             '🧱',
-  'mansardnye-okna':         '🪟',
-  'cherdachnye-lestnitsy':   '🪜',
-  'ventilyatsiya-krovli':    '💨',
-  'krovli':                  '🔧',
-  'drevesno-plitnye-materialy': '📐',
-  'snegozaderzhateli':       '❄️',
-  'bezopasnost-krovli':      '🦺',
-  'zabory':                  '🚧',
-  'krepezh':                 '🔩',
-  'dymohody':                '🏭',
-  'himiya':                  '🧪',
-  'floor':                   '🟫',
-  'kozyrek-iz-polikarbonata': '☂️',
-  'blagoustroystvo':         '🌳',
-  'suhie-smesi':             '🪣',
-}
+import { RoofPie } from '@/components/catalog/RoofPie'
 
 type GroupSummary = { name: string; categoriesCount: number }
 type TopBrand = { slug: string; name: string; logoUrl: string }
@@ -45,148 +21,142 @@ export function GroupsPage({
   totalProducts: number
   topBrands: TopBrand[]
 }) {
+  const columns = groupByTask(Object.entries(groups))
+
   return (
-    <div id="main">
-      {/* Hero */}
-      <div className="home-hero">
-        <div className="home-hero-left">
-          <div className="home-hero-badge">🏠 Кровля · Фасады · Изоляция</div>
-          <h1 className="home-hero-title">
-            Строительные материалы<br />
-            <span style={{ color: '#E8531D' }}>с доставкой по МО</span>
-          </h1>
-          <p className="home-hero-sub">
-            {totalProducts} товаров в наличии · Цены ниже конкурентов · Доставка от 1 дня
-          </p>
-          <div className="home-hero-actions">
-            {PHONE_CALLS_ENABLED && (
-            <a href={`tel:${PHONE_NUMBER}`} className="home-hero-phone">
-              📞 {PHONE_NUMBER}
-            </a>
-            )}
-            <Link href="/catalog" className="home-hero-btn">
-              Смотреть каталог →
-            </Link>
+    <div className="hm">
+      {/* Первый экран: кровельный пирог как навигация по каталогу */}
+      <div className="hm-hero">
+        <div className="hm-wrap">
+          <div className="hm-hero-top">
+            <div>
+              <div className="hm-eyebrow">Кровля · Фасады · Изоляция</div>
+              <h1 className="hm-h1">
+                Строительные материалы<br />
+                <span style={{ color: '#E8531D' }}>с доставкой по МО</span>
+              </h1>
+            </div>
+            <div>
+              <p className="hm-lead">
+                {totalProducts} товаров в наличии · Цены ниже конкурентов · Доставка от 1 дня
+              </p>
+              <div className="hm-cta">
+                <Link href="/catalog" className="btn btn-primary">
+                  Смотреть каталог →
+                </Link>
+                {PHONE_CALLS_ENABLED && (
+                  <a href={`tel:${PHONE_NUMBER}`} className="btn btn-ghost">
+                    {PHONE_NUMBER}
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="home-hero-right">
-          <div className="hero-stat"><span>{totalProducts}</span><small>товаров</small></div>
-          <div className="hero-stat"><span>1</span><small>день доставка</small></div>
+          <RoofPie groups={groups} />
         </div>
       </div>
 
-      {/* Категории */}
-      <div style={{ marginTop: 24 }}>
-        <h2 className="prod-section-title">Категории товаров</h2>
-        <div className="ggrid">
-          {Object.entries(groups).map(([slug, g]) => (
-            <Link key={slug} href={`/catalog/group/${slug}`} className="gcard">
-              <div style={{ fontSize: 24, marginRight: 4, flexShrink: 0 }}>
-                {GROUP_ICONS[slug] ?? '📦'}
-              </div>
-              <div className="gcard-info">
-                <div className="gcard-title">{g.name}</div>
-                <div className="gcard-sub">{g.categoriesCount} категорий</div>
-              </div>
-              <div className="gcard-arrow">›</div>
-            </Link>
+      {/* Факты */}
+      <div className="hm-facts">
+        <div className="hm-wrap">
+          {[
+            { val: String(totalProducts), label: 'товаров' },
+            { val: '1', label: 'день доставка' },
+            { val: '4.9', label: 'Средняя оценка' },
+            { val: '2 000+', label: 'Заказов выполнено' },
+            { val: '120+', label: 'Брендов в каталоге' },
+            { val: '5 лет', label: 'На рынке МО' },
+          ].map(f => (
+            <span key={f.label}><b className="num">{f.val}</b> {f.label}</span>
           ))}
         </div>
       </div>
 
-      {/* Преимущества */}
-      <div className="home-features">
-        {[
-          { icon: '🚚', title: 'Быстрая доставка', sub: 'На объект или в пункт выдачи Яндекс Маркета' },
-          { icon: '💰', title: 'Цены ниже рынка', sub: 'На весь ассортимент сайта' },
-          { icon: '📞', title: 'Консультация', sub: 'Бесплатно в чате' },
-          { icon: '✅', title: 'Гарантия', sub: 'Официальная от производителей' },
-        ].map(f => (
-          <div key={f.title} className="home-feature">
-            <div className="home-feature-icon">{f.icon}</div>
-            <div className="home-feature-title">{f.title}</div>
-            <div className="home-feature-sub">{f.sub}</div>
+      {/* Каталог по задачам */}
+      <section className="hm-sec">
+        <div className="hm-wrap">
+          <h2 className="hm-title">Категории товаров</h2>
+          <div className="hm-index">
+            {columns.map(col => (
+              <div key={col.title}>
+                <div className="hm-col-title">{col.title}</div>
+                <ul>
+                  {col.items.map(([slug, g]) => (
+                    <li key={slug}>
+                      <Link href={`/catalog/group/${slug}`}>
+                        <span className="nm">{g.name}</span>
+                        <span className="cnt">{g.categoriesCount} категорий</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+      </section>
+
+      {/* Преимущества */}
+      <div className="hm-wrap">
+        <ul className="hm-perks">
+          {[
+            { title: 'Быстрая доставка', sub: 'На объект или в пункт выдачи Яндекс Маркета' },
+            { title: 'Цены ниже рынка', sub: 'На весь ассортимент сайта' },
+            { title: 'Консультация', sub: 'Бесплатно в чате' },
+            { title: 'Гарантия', sub: 'Официальная от производителей' },
+          ].map(f => (
+            <li key={f.title}>
+              <div className="hm-perk-title">{f.title}</div>
+              <div className="hm-perk-sub">{f.sub}</div>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* Бренды — бегущая строка */}
-      <BrandsMarquee brands={topBrands} />
+      {/* Бренды */}
+      <div className="hm-wrap">
+        <BrandsMarquee brands={topBrands} />
+      </div>
 
-      {/* Перебьём цену конкурента */}
-      <PriceMatchBanner />
-      <SiteOrderBonusBanner />
+      {/* Цена и бонус */}
+      <div className="hm-wrap hm-deal">
+        <div className="deal-grid">
+          <PriceMatchBanner />
+          <SiteOrderBonusBanner />
+        </div>
+      </div>
 
       {/* Калькулятор */}
-      <HomeCalculator />
-
-      {/* Социальное доказательство */}
-      <div style={{
-        marginTop: 40,
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-        gap: 12,
-      }}>
-        {[
-          { icon: '⭐', val: '4.9', label: 'Средняя оценка' },
-          { icon: '📦', val: '2 000+', label: 'Заказов выполнено' },
-          { icon: '🏢', val: '120+', label: 'Брендов в каталоге' },
-          { icon: '🗓️', val: '5 лет', label: 'На рынке МО' },
-        ].map((s, i) => (
-          <div key={i} style={{
-            background: 'var(--surface)',
-            border: '1px solid var(--border)',
-            borderRadius: 14,
-            padding: '18px 16px',
-            textAlign: 'center',
-          }}>
-            <div style={{ fontSize: 24, marginBottom: 6 }}>{s.icon}</div>
-            <div style={{ fontFamily: 'var(--fh)', fontSize: 22, fontWeight: 800, color: 'var(--accent)', marginBottom: 3 }}>{s.val}</div>
-            <div style={{ fontSize: 13, color: 'var(--muted)' }}>{s.label}</div>
-          </div>
-        ))}
+      <div className="hm-wrap">
+        <HomeCalculator />
       </div>
 
       {/* FAQ */}
-      <HomeFAQ />
+      <div className="hm-wrap">
+        <HomeFAQ />
+      </div>
 
-      {/* Нижний CTA */}
-      <div style={{
-        marginTop: 48, marginBottom: 16,
-        background: '#1B2329',
-        borderRadius: 20, padding: '32px 28px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        gap: 20, flexWrap: 'wrap', color: '#fff',
-      }}>
-        <div>
-          <div style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 800, marginBottom: 6 }}>
-            Нужна помощь с выбором материала?
+      {/* Нижний блок */}
+      <div className="hm-final">
+        <div className="hm-wrap hm-final-grid">
+          <div>
+            <div className="hm-final-title">Нужна помощь с выбором материала?</div>
+            <div className="hm-final-sub">
+              Специалист подберёт оптимальное решение под ваш проект и бюджет
+            </div>
           </div>
-          <div style={{ fontSize: 14.5, opacity: 0.75 }}>
-            Специалист подберёт оптимальное решение под ваш проект и бюджет
+          <div className="hm-cta" style={{ marginTop: 0 }}>
+            {PHONE_CALLS_ENABLED && (
+              <a href={`tel:${PHONE_NUMBER}`} className="btn btn-primary">
+                Позвонить
+              </a>
+            )}
+            <a href="https://t.me/platforma_mo" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              Написать в Telegram
+            </a>
           </div>
-        </div>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          {PHONE_CALLS_ENABLED && (
-          <a href={`tel:${PHONE_NUMBER}`} style={{
-            padding: '12px 22px', borderRadius: 12,
-            background: '#E8531D', color: '#12171A',
-            fontWeight: 800, fontSize: 15, textDecoration: 'none',
-          }}>
-            📞 Позвонить
-          </a>
-          )}
-          <a href="https://t.me/platforma_mo" target="_blank" rel="noopener noreferrer" style={{
-            padding: '12px 22px', borderRadius: 12,
-            background: 'rgba(255,255,255,.12)', color: '#fff',
-            fontWeight: 700, fontSize: 15, textDecoration: 'none',
-            border: '1px solid rgba(255,255,255,.2)',
-          }}>
-            ✈️ Написать в Telegram
-          </a>
         </div>
       </div>
-      <WalkingMascot />
     </div>
   )
 }

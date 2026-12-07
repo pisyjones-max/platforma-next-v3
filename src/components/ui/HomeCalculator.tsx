@@ -8,11 +8,11 @@ import { GutterCalculator } from '@/components/calculator/GutterCalculator'
 
 type Mode = 'roofing' | 'insulation' | 'siding' | 'gutter'
 
-const MODES: { id: Mode; icon: string; label: string }[] = [
-  { id: 'roofing',    icon: '🏠', label: 'Кровля' },
-  { id: 'insulation', icon: '🧱', label: 'Утеплитель' },
-  { id: 'siding',     icon: '🏗️', label: 'Сайдинг' },
-  { id: 'gutter',     icon: '🌧️', label: 'Водостоки' },
+const MODES: { id: Mode; label: string }[] = [
+  { id: 'roofing',    label: 'Кровля' },
+  { id: 'insulation', label: 'Утеплитель' },
+  { id: 'siding',     label: 'Сайдинг' },
+  { id: 'gutter',     label: 'Водостоки' },
 ]
 
 const SEARCH_LINKS: Record<Mode, string> = {
@@ -31,43 +31,34 @@ export function HomeCalculator() {
 
   return (
     <div id="home-calculator" style={{
-      background: 'var(--surface)',
-      borderRadius: 20,
-      border: '1px solid var(--border)',
+      background: '#E1E5E1',
+      borderRadius: 10,
+      border: '1px solid #C5CDC9',
       overflow: 'hidden',
-      marginTop: 40,
+      marginTop: 48,
     }}>
       {/* Заголовок */}
       <div style={{
-        background: '#1B2329',
-        padding: '22px 24px 18px',
-        color: '#fff',
+        padding: '28px 28px 0',
+        color: 'var(--ink)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-          <span style={{ fontSize: 22 }}>🧮</span>
-          <h2 style={{ margin: 0, fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 800 }}>
+          <h2 style={{ margin: 0, fontFamily: 'var(--fh)', fontSize: 'clamp(24px, 3vw, 34px)', lineHeight: 1.1, fontWeight: 800, letterSpacing: '-.02em' }}>
             Калькулятор материалов
           </h2>
         </div>
-        <p style={{ margin: 0, fontSize: 14, opacity: 0.7 }}>
+        <p style={{ margin: 0, fontSize: 15, color: 'var(--muted)' }}>
           Точный расчёт по вашему дому — стены, скаты, углы, проёмы
         </p>
       </div>
 
-      <div style={{ padding: '20px 24px 24px' }}>
+      <div style={{ padding: '20px 28px 28px' }}>
         {/* Выбор типа */}
         <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
           {MODES.map(m => (
-            <button key={m.id} onClick={() => setMode(m.id)} style={{
-              display: 'flex', alignItems: 'center', gap: 6,
-              padding: '8px 14px', borderRadius: 10,
-              border: `2px solid ${mode === m.id ? '#E8531D' : 'var(--border)'}`,
-              background: mode === m.id ? 'rgba(232,83,29,.12)' : 'var(--bg)',
-              color: mode === m.id ? '#2A353D' : 'var(--muted)',
-              fontWeight: mode === m.id ? 700 : 400,
-              fontSize: 14, cursor: 'pointer', transition: 'all .15s',
-            }}>
-              <span>{m.icon}</span> {m.label}
+            <button key={m.id} onClick={() => setMode(m.id)} aria-pressed={mode === m.id}
+              className={`hm-chip${mode === m.id ? ' is-active' : ''}`}>
+              {m.label}
             </button>
           ))}
         </div>
@@ -82,12 +73,12 @@ export function HomeCalculator() {
             href={SEARCH_LINKS[mode]}
             style={{
               display: 'inline-block',
-              padding: '12px 20px',
+              padding: '14px 24px',
               background: '#E8531D',
-              borderRadius: 12,
+              borderRadius: 6,
               color: '#12171A',
-              fontWeight: 800,
-              fontSize: 14.5,
+              fontWeight: 600,
+              fontSize: 16,
               textDecoration: 'none',
               whiteSpace: 'nowrap',
             }}
@@ -98,7 +89,7 @@ export function HomeCalculator() {
 
         <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '10px 0 0', lineHeight: 1.5 }}>
           Точный расчёт с учётом типа материала и раскладки — бесплатно у нашего специалиста.{' '}
-          <a href="https://t.me/platforma_roof" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
+          <a href="https://t.me/platforma_roof" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 3, fontWeight: 500 }}>
             Напишите нам
           </a>
         </p>
