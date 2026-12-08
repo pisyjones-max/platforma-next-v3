@@ -10,7 +10,7 @@ name: Deploy + Search engine recrawl ping (Yandex + IndexNow)
 # Этот воркфлоу запускается только когда реально меняется код сайта.
 on:
   push:
-    branches: [main]
+    branches: [redesign]
     paths-ignore:
       - 'public/catalog/catalog.json'
       - 'public/images/**'
@@ -33,11 +33,11 @@ jobs:
           command_timeout: 30m
           script: |
             set -e
-            cd /var/www/platforma-next-v2
+            cd /var/www/platforma-next-v3
             # Один деплой за раз (иначе две параллельные сборки на 2 ГБ убивают сайт)
             exec 9>/tmp/platforma-deploy.lock
             flock -w 1800 9
-            git pull origin main
+            git pull origin redesign
             # npm ci стирает node_modules у работающего сайта — только если lock-файл изменился
             HASH=$(sha256sum package-lock.json | cut -c1-64)
             if [ ! -d node_modules ] || [ "$(cat .npm-lock-hash 2>/dev/null)" != "$HASH" ]; then
@@ -47,8 +47,8 @@ jobs:
             # Билдим в ОТДЕЛЬНОЙ папке: next build стирает .next, и пока он шёл,
             # живой сайт отдавал HTML со ссылками на CSS, которых уже нет (голая страница).
             command -v rsync >/dev/null || apt-get install -y rsync
-            LIVE=/var/www/platforma-next-v2
-            B=/var/www/platforma-build
+            LIVE=/var/www/platforma-next-v3
+            B=/var/www/platforma-build-v3
             mkdir -p $B
             rsync -a --delete --exclude .git --exclude .next --exclude node_modules --exclude public/images $LIVE/ $B/
             # Turbopack (Next 16) не принимает symlink на node_modules за пределами проекта
@@ -67,7 +67,7 @@ jobs:
             find .next.new/static -type f -mtime +14 -delete
             mv .next .next.old 2>/dev/null || true
             mv .next.new .next
-            pm2 reload platforma --update-env || pm2 restart platforma --update-env
+            pm2 reload platforma-v3 --update-env || pm2 restart platforma-v3 --update-env
             rm -rf .next.old
 
   ping-yandex:
