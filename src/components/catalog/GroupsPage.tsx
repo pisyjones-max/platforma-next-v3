@@ -8,6 +8,7 @@ import { PriceMatchBanner } from '@/components/pricematch/PriceMatchBanner'
 import { SiteOrderBonusBanner } from '@/components/loyalty/SiteOrderBonusBanner'
 import { BrandsMarquee } from '@/components/catalog/BrandsMarquee'
 import { RoofPie } from '@/components/catalog/RoofPie'
+import { FacadePie } from '@/components/catalog/FacadePie'
 
 type GroupSummary = { name: string; categoriesCount: number }
 type TopBrand = { slug: string; name: string; logoUrl: string }
@@ -53,6 +54,7 @@ export function GroupsPage({
             </div>
           </div>
           <RoofPie groups={groups} />
+          <FacadePie groups={groups} />
         </div>
       </div>
 
