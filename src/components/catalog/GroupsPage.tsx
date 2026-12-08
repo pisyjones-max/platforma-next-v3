@@ -9,6 +9,7 @@ import { SiteOrderBonusBanner } from '@/components/loyalty/SiteOrderBonusBanner'
 import { BrandsMarquee } from '@/components/catalog/BrandsMarquee'
 import { RoofPie } from '@/components/catalog/RoofPie'
 import { FacadePie } from '@/components/catalog/FacadePie'
+import { PlotPie } from '@/components/catalog/PlotPie'
 
 type GroupSummary = { name: string; categoriesCount: number }
 type TopBrand = { slug: string; name: string; logoUrl: string }
@@ -55,6 +56,7 @@ export function GroupsPage({
           </div>
           <RoofPie groups={groups} />
           <FacadePie groups={groups} />
+          <PlotPie groups={groups} />
         </div>
       </div>
 
