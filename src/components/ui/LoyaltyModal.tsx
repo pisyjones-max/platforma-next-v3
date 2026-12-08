@@ -4,7 +4,7 @@ import { useUI } from '@/context/UIContext'
 import { useCard } from '@/context/CardContext'
 import { formatPhone, isPlausiblePhone } from '@/lib/phone'
 import { ymGoal } from '@/lib/metrika'
-import { Mark } from '@/components/ui/Icons'
+import { Mark, CheckIcon } from '@/components/ui/Icons'
 
 export function LoyaltyModal() {
   const { loyaltyOpen, closeLoyalty } = useUI()
