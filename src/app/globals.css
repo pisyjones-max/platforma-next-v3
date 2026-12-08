@@ -1070,8 +1070,6 @@ body { overflow-x: hidden; }
 }
 /* ── Next.js additions ── */
 
-/* panel alias */
-:root { --panel: var(--surface); }
 
 /* ══ CHECKOUT PANEL ════════════════════════════════════════════════════════ */
 .covl2 {
@@ -1993,3 +1991,13 @@ main { flex: 1; }
 }
 .mprice { font-family: var(--font); font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .mtitle { font-family: var(--font); font-weight: 800; letter-spacing: -.01em; }
+
+/* Кровельный пирог на телефоне: легенда не вылезает за экран */
+@media (max-width: 720px) {
+  .pie { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pie-legend a { grid-template-columns: 24px minmax(0, 1fr); }
+  .pie-legend ul a { grid-template-columns: minmax(0, 1fr); }
+  .pie-legend ol .go { grid-column: 2; }
+  .pie-legend ul .go { grid-column: 1; }
+  .pie-legend .go { white-space: normal; margin-top: 2px; }
+}
