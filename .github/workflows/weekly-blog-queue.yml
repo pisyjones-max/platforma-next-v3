@@ -1,7 +1,7 @@
 name: Weekly blog from queue (auto-publish)
 
 # Среда и четверг: 2-3 готовые статьи из content/blog-queue/ переносятся в блог,
-# проверяется сборка, коммит в main и запуск деплоя + пинга Яндекса.
+# проверяется сборка, коммит в redesign и запуск деплоя + пинга Яндекса.
 # Случайная пауза до 3 часов, чтобы публикации шли в разное время.
 on:
   schedule:
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: redesign
 
       - uses: actions/setup-node@v4
         with:
@@ -54,18 +54,18 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://platforma-msk.ru
 
-      - name: Коммит в main
+      - name: Коммит в redesign
         run: |
           git config user.name "platforma-blog-bot"
           git config user.email "blog-bot@users.noreply.github.com"
           git add content/blog content/blog-queue
           git commit -m "blog: автопубликация статей из очереди"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && break
+            git pull --rebase origin redesign && git push origin HEAD:redesign && break
             sleep 10
           done
 
       - name: Запуск деплоя и пинга Яндекса
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run yandex-recrawl.yml --ref main
+        run: gh workflow run yandex-recrawl.yml --ref redesign
