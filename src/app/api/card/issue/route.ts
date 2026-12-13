@@ -6,7 +6,7 @@ import { normalizePhone, formatPhone } from '@/lib/phone'
 import { DESIGN_PROJECT_PRICE, CARD_WELCOME_BONUS } from '@/lib/constants'
 import { LOYALTY_FEATURES, REFERRAL_BONUS_POINTS } from '@/lib/loyaltyFeatures'
 import type { CardRecord } from '@/lib/loyaltyEngine'
-import { sendTG, tgEsc } from '@/lib/telegram'
+import { logNotify, tgEsc } from '@/lib/telegram'
 import { saveLead, markDelivered } from '@/lib/orderStore'
 
 interface DesignLead {
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   const lead = await saveLead({ kind: 'card', phone: formatPhone(p), note: cardNote })
   const notifyNoKv = async () => {
     try {
-      const ok = await sendTG([
+      const ok = await logNotify([
         '💳 Новая карта (без базы KV)',
         `Имя: ${tgEsc(String(name ?? '').slice(0, 200))}`,
         `Телефон: ${tgEsc(formatPhone(p))}`,
@@ -121,7 +121,7 @@ export async function POST(req: NextRequest) {
         `Баллы: ${points}${referralBonus ? ` (из них ${referralBonus} — за реферала)` : ''}`,
         bonus ? `Бонус за дизайн-проект: ${bonus} ₽` : null,
       ].filter(Boolean)
-      const okTg = await sendTG(lines.join('\n'))
+      const okTg = await logNotify(lines.join('\n'))
       if (okTg) await markDelivered(lead)
     } catch (e) {
       console.error('[CARD] issue TG notify error:', e) // не блокируем выпуск карты

@@ -1,6 +1,6 @@
 import { crmTrackForm } from '@/lib/crmServer'
 import { NextRequest, NextResponse } from 'next/server'
-import { sendTG, sendTGPhoto, tgEsc } from '@/lib/telegram'
+import { logNotify, sendTGPhoto, tgEsc } from '@/lib/telegram'
 import { normalizePhone } from '@/lib/phone'
 
 const MAX_PHOTOS = 3
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     `🕐 ${new Date().toLocaleString('ru-RU')}`
 
   await crmTrackForm({ type: 'pricematch', name, phone: phoneRaw, text: `${product}${competitorPrice ? `, у конкурента ${competitorPrice}` : ''}` })
-  const sent = await sendTG(text)
+  const sent = await logNotify(text)
 
   for (const photo of photos) {
     await sendTGPhoto(photo, `Прайс конкурента — ${tgEsc(name)}, ${tgEsc(phoneRaw)}`)

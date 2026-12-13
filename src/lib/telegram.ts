@@ -119,3 +119,18 @@ export async function sendTGPhoto(photo: Blob, caption?: string): Promise<boolea
     return false
   }
 }
+
+// Журнал вместо Телеграма: дописывает уведомление в текстовый файл на сервере.
+export async function logNotify(text: string): Promise<boolean> {
+  try {
+    const { appendFile } = await import('fs/promises')
+    const file = process.env.NOTIFY_LOG_FILE || '/var/log/platforma-notify.log'
+    const clean = text.replace(/\\([_*`\[\]])/g, '$1')
+    const when = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })
+    await appendFile(file, `[${when}]\n${clean}\n\n`)
+    return true
+  } catch (e) {
+    console.error('[PLATFORMA] notify log error:', e)
+    return false
+  }
+}

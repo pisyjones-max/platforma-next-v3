@@ -1,6 +1,6 @@
 import { crmTrackForm } from '@/lib/crmServer'
 import { NextRequest, NextResponse } from 'next/server'
-import { sendTG, tgEsc } from '@/lib/telegram'
+import { logNotify, tgEsc } from '@/lib/telegram'
 import { normalizePhone } from '@/lib/phone'
 import { getService } from '@/lib/services'
 
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     `🕐 ${new Date().toLocaleString('ru-RU')}`
 
   await crmTrackForm({ type: 'service', name, phone: phoneRaw, text: `${serviceSlug}${comment ? `: ${comment}` : ''}` })
-  const sent = await sendTG(text)
+  const sent = await logNotify(text)
 
   return NextResponse.json({ ok: sent })
 }

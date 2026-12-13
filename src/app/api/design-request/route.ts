@@ -1,6 +1,6 @@
 import { crmTrackForm } from '@/lib/crmServer'
 import { NextRequest, NextResponse } from 'next/server'
-import { sendTG, sendTGPhoto, tgEsc } from '@/lib/telegram'
+import { logNotify, sendTGPhoto, tgEsc } from '@/lib/telegram'
 import { kvSet, isKvConfigured } from '@/lib/kv'
 import { normalizePhone } from '@/lib/phone'
 import { DESIGN_PROJECT_PRICE } from '@/lib/constants'
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     `🕐 ${new Date().toLocaleString('ru-RU')}`
 
   await crmTrackForm({ type: 'design', name, phone: phoneRaw, text: 'Заявка на дизайн-проект' })
-  const sent = await sendTG(text)
+  const sent = await logNotify(text)
 
   // Фото шлём отдельными сообщениями, чтобы не терять качество/подписи
   for (const photo of photos) {
