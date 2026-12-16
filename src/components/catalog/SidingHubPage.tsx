@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { fmt } from '@/lib/price'
+import dynamic from 'next/dynamic'
+const WindowTrimAnimation = dynamic(() => import('./WindowTrimAnimation').then(m => m.WindowTrimAnimation), { ssr: false })
 
 interface SidingOptionView {
   slug: string
@@ -158,6 +160,14 @@ export function SidingHubPage({ options, faq }: Props) {
         >
           Смотреть Docke →
         </Link>
+      </div>
+
+      {/* --- 3D-схема монтажа околооконной планки --- */}
+      <div style={{ marginTop: 48 }}>
+        <h2 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 800, margin: '0 0 10px' }}>
+          Как смонтировать околооконную планку: 3D-схема
+        </h2>
+        <WindowTrimAnimation />
       </div>
 
       {/* --- FAQ --- */}
